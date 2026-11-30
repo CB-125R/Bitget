@@ -1,5 +1,6 @@
 /* Handelsmaske, Orderbuch, Order-Sheet, Positionen, Orders, Verlauf */
-const tfrow=pn=>`<div class="tfw"><div class="tfr" id="tfr">${Object.keys(TF).map(x=>`<span class="${U.tf==x?'on':''}" onclick="setTf('${x}')">${x}</span>`).join('')}</div><span class="tfi">${I.area}</span>${pn?'<span class="tfi" onclick="XH=null;U.cp=0;R()">▾</span>':''}</div>`;
+const tfl=x=>x.replace(/h$/,'S').replace(/D$/,'T');
+const tfrow=pn=>`<div class="tfw"><div class="tfr" id="tfr">${Object.keys(TF).map(x=>`<span class="${U.tf==x?'on':''}" onclick="setTf('${x}')">${tfl(x)}</span>`).join('')}</div><span class="tfi">${I.area}</span>${pn?'<span class="tfi" onclick="XH=null;U.cp=0;R()">▾</span>':''}</div>`;
 function cw(){const o=U.cp;return (o?'':`<div class="cbr" onclick="ctg()"><b>${U.sym}USDT</b>&nbsp; Chart<span style="margin-left:auto;font-size:11px">▲</span></div>`)+(o?`<div class="${Date.now()-(U.cpa||0)<400?'su':''}">${tfrow(1)}<div class="cht" id="cpc">${chart(U.sym,CH())}</div></div>`:'')}
 function ctg(){XH=null;U.cp=U.cp?0:1;if(U.cp)U.cpa=Date.now();R()}
 function setTf(x){XH=null;U.tf=x;U.ld=Date.now();setTimeout(()=>{if(U.cp)drawC()},370);CV.n=70;CV.sh=-6;Object.keys(P).forEach(s=>{if(!(s=='BTC'&&LIVE&&TF[x][0]))genC(s)});if(LIVE)lk();R();const e=$('#tfr'),o=e&&e.querySelector('.on');if(o&&e.scrollTo)e.scrollTo({left:o.offsetLeft-e.clientWidth/2+o.offsetWidth/2,behavior:'smooth'})}
