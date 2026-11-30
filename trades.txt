@@ -41,3 +41,4 @@
 #  Ab hier deine Einträge:
 # ----------------------------------------------------------------------
 
+FUTURES | 2026-11-21 07:15 | BTC | LONG | menge=0.06 | einstieg=PREIS_EINTRAGEN | hebel=10x | sl=einstiegspreis | notiz=Position noch offen, SL auf Break-Even (Einstiegspreis)
