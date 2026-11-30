@@ -4,3 +4,4 @@ var upl=q=>(q.side=='L'?P[q.s].p-q.e:q.e-P[q.s].p)*q.q,liq=q=>q.side=='L'?q.e*(1
 const fE=()=>S.fb+S.pos.reduce((a,q)=>a+q.m+upl(q),0)+S.ord.reduce((a,o)=>a+o.m,0),sE=()=>S.su+Object.entries(S.sh).reduce((a,[s,h])=>a+h.q*P[s].p,0),tot=()=>fE()+sE();
 const dt=t=>new Date(t).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'});
 const toast=m=>{hap2();const e=$('#ts');e.textContent=m;e.style.opacity=1;setTimeout(()=>e.style.opacity=0,1800)};
+const fAv=()=>Math.max(0,S.fb+S.pos.reduce((a,q)=>a+upl(q),0));

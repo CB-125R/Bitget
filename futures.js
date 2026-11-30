@@ -16,7 +16,7 @@ const fxLiq=q=>fxLiqRaw(q.side,q.e,q.q,q.m,q.mode);
 const fxBE=q=>{const ro=q.fee>0?q.fee/(q.q*q.e):FX.tk;return fxL(q)?q.e*(1+ro)/(1-FX.tk):q.e*(1-ro)/(1+FX.tk)};
 const fxMaxRed=q=>q.mode=='Cross'?0:Math.max(0,fxFl(q.m-fxIM(q),4));
 upl=fxUp;liq=fxLiq;
-const fxMax=(sd,px)=>px>0?S.fb*fxLev(sd)/px*FX.mx:0;
+const fxMax=(sd,px)=>px>0?fAv()*fxLev(sd)/px*FX.mx:0;
 const fxTier=l=>{const T=[[3,150e6],[5,75e6],[7,36e6],[10,15e6],[20,8e6],[25,5e6],[50,1.2e6],[75,5e5],[100,3e5],[125,15e4]];for(const[a,b]of T)if(l<=a)return b;return 15e4};
 const fxRef=()=>P[U.sym].p;
 /* ---------- Verlauf ---------- */
@@ -44,7 +44,7 @@ function fxLiquidate(q){fxClose(q,q.q,fxLiq(q),false,'Liquidation',1)}
 function fxCancelO(o,why){S.fb+=o.m||0;o.m=0;S.ord=S.ord.filter(x=>x!==o);fxOH(o,0,0,0,'Storniert');save()}
 function fxExec(o,px,maker){const p=S.pos.find(x=>x.id==o.pid);
 if(o.dir=='open'){const q=o.vis&&o.q>o.vis?o.vis:o.q,sub=Object.assign({},o,{q});let res=o.m||0;if(o.vis&&q<o.q){const part=res*q/o.q;res-=part;o.m=res;S.fb+=part}else{S.fb+=res;o.m=0}
-const need=q*px/o.lev+q*px*(maker?FX.mk:FX.tk);if(need>S.fb+1e-9){fxCancelO(o);return toast('Order storniert – nicht genug Guthaben')}S.fb-=need;fxFillOpen(sub,px,maker);
+const need=q*px/o.lev+q*px*(maker?FX.mk:FX.tk);if(need>fAv()+1e-9){fxCancelO(o);return toast('Order storniert – nicht genug Guthaben')}S.fb-=need;fxFillOpen(sub,px,maker);
 if(o.vis&&q<o.q){o.q-=q}else S.ord=S.ord.filter(x=>x!==o)}
 else{const q=p||S.pos.find(x=>x.s==o.s&&x.side==o.side);if(!q){S.ord=S.ord.filter(x=>x!==o);return}const cq=Math.min(o.q,q.q);S.ord=S.ord.filter(x=>x!==o);fxClose(q,cq,px,maker,'')}
 save()}
@@ -53,7 +53,7 @@ function fxEng(){if(S.fmode)return;const now=Date.now();
 for(const o of [...S.ord]){if(!S.ord.includes(o))continue;const p=P[o.s].p;
 if(o.dir=='close'&&!S.pos.some(x=>x.s==o.s&&x.side==o.side)){S.ord=S.ord.filter(x=>x!==o);continue}
 if(o.kind=='limit'){if(fxCross(o,p))fxExec(o,o.px,true)}
-else if(o.kind=='trigger'){const hit=o.tdir=='le'?p<=o.trg:p>=o.trg;if(hit){if(o.exT=='Markt'){const m=o.m;S.fb+=m;o.m=0;fxExec(o,p,false)}else{o.kind='limit';o.type='Limit';if(o.dir=='open'){const r=o.q*o.px/o.lev+o.q*o.px*FX.tk;if(r>S.fb){fxCancelO(o);toast('Trigger-Order storniert – nicht genug Guthaben');continue}S.fb-=r;o.m=r}}}}
+else if(o.kind=='trigger'){const hit=o.tdir=='le'?p<=o.trg:p>=o.trg;if(hit){if(o.exT=='Markt'){const m=o.m;S.fb+=m;o.m=0;fxExec(o,p,false)}else{o.kind='limit';o.type='Limit';if(o.dir=='open'){const r=o.q*o.px/o.lev+o.q*o.px*FX.tk;if(r>fAv()){fxCancelO(o);toast('Trigger-Order storniert – nicht genug Guthaben');continue}S.fb-=r;o.m=r}}}}
 else if(o.kind=='trail'){const L=o.side=='L',open=o.dir=='open',up=open?!L:L; // up=true: verfolgt Hoch, löst bei Rücksetzer aus
 if(!o.armed){if(!o.trg||(o.tdir=='le'?p<=o.trg:p>=o.trg)){o.armed=1;o.ext=p}}
 if(o.armed){o.ext=up?Math.max(o.ext,p):Math.min(o.ext,p);const hit=up?p<=o.ext*(1-o.cb/100):p>=o.ext*(1+o.cb/100);if(hit){S.ord=S.ord.filter(x=>x!==o);fxRun(o,p)}}}
@@ -69,9 +69,9 @@ if(q.tr&&S.pos.includes(q)){const t=q.tr;if(!t.armed&&(L?p>=t.trg:p<=t.trg)){t.a
 eng=fxEng;
 /* sofort ausführen / hinlegen */
 function fxRun(o,p,slice){ // Market-Ausführung zum aktuellen Preis
-if(o.dir=='open'){const m=o.q*p/o.lev,fee=o.q*p*FX.tk;if(m+fee>S.fb+1e-9){toast('Nicht genug Guthaben');return false}S.fb-=m+fee;fxFillOpen(o,p,false);return true}
+if(o.dir=='open'){const m=o.q*p/o.lev,fee=o.q*p*FX.tk;if(m+fee>fAv()+1e-9){toast('Nicht genug Guthaben');return false}S.fb-=m+fee;fxFillOpen(o,p,false);return true}
 const q=S.pos.find(x=>x.s==o.s&&x.side==o.side);if(!q){toast('Keine Position zum Schließen');return false}fxClose(q,Math.min(o.q,q.q),p,false,'');return true}
-function fxRest(o){const r=o.dir=='open'?o.q*o.px/o.lev+o.q*o.px*FX.tk:0;if(r>S.fb+1e-9){toast('Nicht genug Guthaben');return false}S.fb-=r;o.m=r;o.id=fxN();o.t=Date.now();S.ord.push(o);save();return true}
+function fxRest(o){const r=o.dir=='open'?o.q*o.px/o.lev+o.q*o.px*FX.tk:0;if(r>fAv()+1e-9){toast('Nicht genug Guthaben');return false}S.fb-=r;o.m=r;o.id=fxN();o.t=Date.now();S.ord.push(o);save();return true}
 /* ---------- Formular lesen & Orders aufgeben ---------- */
 if(!U.fmt)U.fmt='Limit';if(!U.unit)U.unit='BTC';if(!U.tpm)U.tpm='Preis';if(U.fpct===undefined)U.fpct=null;if(!U.exT)U.exT='Limit';if(!U.trgT)U.trgT='Marktpreis';if(!U.tif)U.tif='GTC';
 const FXT=['Limit','Erweitertes Limit','Markt','Trigger','Trailing-Stop','Gestaffelte Order','Iceberg','TWAP'];
@@ -222,7 +222,7 @@ const ep=fxEntryPx(),mk=U.fmt=='Markt'||U.fmt=='Trigger'&&U.exT=='Markt';
 const side=sd=>{const q=fxQty(sd),lev=fxLev(sd),m=q*ep/lev,lq=q>0?f(fxLiqRaw(sd,ep,q,m,S.mode),k):'--';
 return fxBtRow('Max öffnen',f(fxMax(sd,ep),d)+' '+s)+(q>0?fxBtRow('Geschätzter Liq.-Preis',lq+' USDT'):'')};
 const cst=sd=>{const q=fxQty(sd);return f(q*ep/fxLev(sd)*FX.cf)+' USDT'};
-return fxBtRow('Verfügbar',f(S.fb,4)+' USDT <b onclick="xf()" style="display:inline-block;width:13px;height:13px;background:#fff;color:#000;border-radius:3px;text-align:center;line-height:13px;font-size:12px;vertical-align:-1px">+</b>')+(mk?fxBtRow('Slippage','<span onclick="fxSlipSheet()">Deaktiviert ▾</span>'):'')+
+return fxBtRow('Verfügbar',f(fAv(),4)+' USDT <b onclick="xf()" style="display:inline-block;width:13px;height:13px;background:#fff;color:#000;border-radius:3px;text-align:center;line-height:13px;font-size:12px;vertical-align:-1px">+</b>')+(mk?fxBtRow('Slippage','<span onclick="fxSlipSheet()">Deaktiviert ▾</span>'):'')+
 side('L')+`<button class="b bu" onclick="fxOpenBtn('L')">Long öffnen<small>${cst('L')}</small></button>`+side('S')+`<button class="b br" onclick="fxOpenBtn('S')">Short öffnen<small>${cst('S')}</small></button>`};
 bt_=()=>{const e=$('#bt');if(e)e.innerHTML=bt()};
 ff=()=>{const lv=`<span style="color:var(--upb)">${S.levL}x</span> <span style="color:var(--dnb)">${S.levS}x</span>`;
@@ -233,7 +233,7 @@ const _pl0=pl;
 pl=function(){if(U.ft!='Futures')return _pl0();S.pos.forEach(fxNorm);const cur=x=>!U.cur||x.s==U.sym;
 if(U.pt=='Größe'){const a=S.pos.filter(cur);return a.length?a.map(fxPcard).join(''):emp()}
 if(U.pt=='Orders'){fxVE.length=0;const a=S.ord.filter(cur),v=fxVirt().filter(x=>cur(x.q));return a.length||v.length?a.map(fxOrdCard).join('')+v.map(fxVCard).join(''):emp()}
-if(U.pt=='Assets'){const um=S.pos.reduce((a,q)=>a+fxUp(q),0),pm=S.pos.reduce((a,q)=>a+q.m,0),rs=S.ord.reduce((a,o)=>a+(o.m||0),0);return `<div class="pc">${fxBtRow('Verfügbar',f(S.fb,4)+' USDT')+fxBtRow('Positionsmargin',f(pm,4)+' USDT')+fxBtRow('Reserviert (Orders)',f(rs,4)+' USDT')+fxBtRow('Nicht realisierter G/V',`<span class="${col(um)}">${f(um,4)} USDT</span>`)+fxBtRow('Eigenkapital',f(S.fb+pm+rs+um,4)+' USDT')}</div>`}
+if(U.pt=='Assets'){const um=S.pos.reduce((a,q)=>a+fxUp(q),0),pm=S.pos.reduce((a,q)=>a+q.m,0),rs=S.ord.reduce((a,o)=>a+(o.m||0),0);return `<div class="pc">${fxBtRow('Verfügbar',f(fAv(),4)+' USDT')+fxBtRow('Positionsmargin',f(pm,4)+' USDT')+fxBtRow('Reserviert (Orders)',f(rs,4)+' USDT')+fxBtRow('Nicht realisierter G/V',`<span class="${col(um)}">${f(um,4)} USDT</span>`)+fxBtRow('Eigenkapital',f(S.fb+pm+rs+um,4)+' USDT')}</div>`}
 return emp()};
 /* ---------- Sheets ---------- */
 const fxGrab='<div style="width:40px;height:4px;border-radius:2px;background:#3a3b40;margin:-8px auto 16px"></div>';
