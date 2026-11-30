@@ -1,0 +1,2 @@
+(function(){const b=()=>{document.getElementById('pv').classList.add('on');document.body.classList.add('pvon')},o=()=>{document.getElementById('pv').classList.remove('on');document.body.classList.remove('pvon')};
+document.addEventListener('visibilitychange',()=>document.hidden?b():o());addEventListener('pagehide',b);addEventListener('blur',b);addEventListener('pageshow',o);addEventListener('focus',o);document.addEventListener('resume',o);document.getElementById('pv').addEventListener('click',o)})()
