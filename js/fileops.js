@@ -17,7 +17,7 @@ else if(r.length>=2&&okey(r[0])){L[i]='KONTO | '+nm+' | '+fn2(v);done=true}}
 if(!done)L.push('KONTO | '+nm+' | '+fn2(v));return L.join('\n')}
 async function fOpen(side){const s=U.sym,q=num(U.qty),mk=U.mt=='Market',pr=P[s].p,px=mk?pr:num(U.px);if(!(q>0&&px>0))return toast('Betrag eingeben');
 if(!mk&&!(side=='L'?px>=pr:px<=pr)){return fLimit(side,px,q,S.lev,U.tpon?num(U.tp):0,U.tpon?num(U.sl):0)}
-if(q*pr/S.lev+q*pr*FEE_T>fAv()+1e-9)return toast('Nicht genug Guthaben');const o={t:Date.now(),s,side,q,e:pr,lev:S.lev,fee:q*pr*FEE_T,tp:U.tpon?num(U.tp):0,sl:U.tpon?num(U.sl):0,note:'live'};
+if(typeof fxTier=='function'&&q*pr>fxTier(S.lev)+1e-6)return toast('Max. Öffnung bei '+S.lev+'x: '+f(fxTier(S.lev),0)+' USDT');if(q*pr/S.lev+q*pr*FEE_T>fAv()+1e-9)return toast('Nicht genug Guthaben');const o={t:Date.now(),s,side,q,e:pr,lev:S.lev,fee:q*pr*FEE_T,tp:U.tpon?num(U.tp):0,sl:U.tpon?num(U.sl):0,note:'live'};
 if(await ghOp(t=>addL(t,[fLine(o)]),'Live '+(side=='L'?'Long ':'Short ')+s)){U.qty='';U.pct=0;R();toast('Order ausgeführt – in trades.txt gespeichert')}}
 async function fClose(ids,msg){const ps=ids.map(id=>S.pos.find(x=>x.id==id)).filter(Boolean);if(!ps.length)return toast('Keine Position');const now=Date.now();
 if(await ghOp(t=>{ps.forEach(q=>{t=repLine(t,q.id,{x:P[q.s].p,tx:now,fa:q.q*P[q.s].p*FEE_T})});return t},msg||'Position schließen'))toast('Position geschlossen – gespeichert')}
