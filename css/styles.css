@@ -137,3 +137,5 @@ select.in.lim{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 @keyframes ovin{from{opacity:0}to{opacity:1}}@keyframes shin{from{transform:translateY(100%)}to{transform:translateY(0)}}
 @keyframes ovout{to{opacity:0}}@keyframes shout{to{transform:translateY(100%)}}
 .sh.rb{overflow:hidden}.sh.rb .shh{padding-bottom:6px;touch-action:none}.sh.rb .shb{will-change:transform}
+.nav{border-radius:24px}.nav div{border-radius:17px}
+.sh.rb .shh{position:relative;z-index:3;background:var(--cd);margin:-18px -15px 0;padding:18px 15px 8px;border-radius:24px 24px 0 0}.sh.rb .shb{position:relative;z-index:1}
