@@ -132,3 +132,8 @@ select.in.lim{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 #ptr .pv{mix-blend-mode:lighten;position:absolute;left:50%;top:50%;width:44px;height:48px;margin:-24px 0 0 -22px;object-fit:cover;opacity:0;pointer-events:none;border-radius:6px}#ptr.ld .pv{opacity:1}
 
 .hfix .bnr{height:30px}.hfix .ph{min-height:46px}.sh{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;backface-visibility:hidden}#ov{overscroll-behavior:contain}
+#ov{animation:ovin .24s ease-out}#ov .sh{animation:shin .32s cubic-bezier(.2,.9,.3,1)}#ov.noan,#ov.noan .sh{animation:none}
+#ov.out{animation:ovout .23s ease-in forwards;pointer-events:none}#ov.out .sh{animation:shout .23s ease-in forwards}
+@keyframes ovin{from{opacity:0}to{opacity:1}}@keyframes shin{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes ovout{to{opacity:0}}@keyframes shout{to{transform:translateY(100%)}}
+.sh.rb{overflow:hidden}.sh.rb .shh{padding-bottom:6px;touch-action:none}.sh.rb .shb{will-change:transform}
