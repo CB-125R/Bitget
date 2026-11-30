@@ -174,8 +174,12 @@ return `<div class="pc"><div class="pch"><b>${q.s}USDT<svg width="9" height="12"
 <div class="pcg two"><div><u>Nicht realisierter Gewinn/Verlust (USDT)</u><b class="big2 ${col(u)}">${f(u,4)}<small>≈ €${f(u*EUR)}</small></b></div><div><u>ROE</u><b class="big2 ${col(u)}">${u>=0?'+':''}${f(roe)}%</b></div></div>
 <div class="pcg"><div><span class="pcl" onclick="U.pu=U.pu=='USDT'?'':'USDT';R()"><u>Größe (${unit})</u><em>▾</em></span><b>${qv}</b></div><div><u>Margin (USDT)</u><b>${f(q.m,4)}<span class="pcp" onclick="fxMarginSheet(${q.id})"><svg width="7" height="7" viewBox="0 0 7 7"><path d="M3.5 0v7M0 3.5h7" stroke="currentColor" stroke-width="1.3"/></svg></span></b></div><div><u>MMR</u><b>${f(fxMMR(q))}%</b></div></div>
 <div class="pcg"><div><u>Eintrittspreis</u><b>${f(q.e,k)}</b></div><div><u>Richtpreis</u><b>${f(p,k)}</b></div><div><u>Geschätzter Liq.-Preis</u><b style="color:#f5a623">${q.mode=='Cross'&&S.fb<=0?'--':f(fxLiq(q),k)}</b></div></div>
-<div class="pcr"><u>Realisierter Gewinn/Verlust(USDT)</u><b class="${col(q.rp)}">${f(q.rp,3)}</b></div>
+<div class="pcr" onclick="fxRealSheet(${q.id})"><u>Realisierter Gewinn/Verlust(USDT)</u><b class="${col(q.rp)}">${f(q.rp,3)}</b></div>
 <div class="btns"><button onclick="fxTpSheet(${q.id},'all')">TP/SL</button><button onclick="rev(${q.id})">Revers</button><button onclick="cl1(${q.id})">Schließen</button></div></div>`}
+function fxRealSheet(id){const q=S.pos.find(x=>x.id==id);if(!q)return;const v=(x,pl)=>`<span class="${x<0?'cr':x>0?'cu':''}">${(pl&&x>0?'+':'')+f(x,8)} USDT</span>`,fe=q.fe||0;
+sheet(`${fxGrab}<b class="big" style="font-size:22px;display:block;margin:6px 0 22px">Realisierter Gewinn/Verlust</b>
+<div class="rrow"><span>Realisierter Gewinn/Verlust</span>${v(q.rp||0)}</div><div class="rrow"><span>Schlussgewinn</span>${v(q.cg||0)}</div><div class="rrow"><span>Finanzierungsgebühr</span><span>--</span></div><div class="rrow"><span>Transaktionsgebühr</span>${fe>0?`<span class="cr">-${f(fe,8)} USDT</span>`:'<span>--</span>'}</div>
+<p class="mu" style="font-size:13.5px;line-height:1.5;margin:22px 0 24px">Anmerkung: Realisierte P&amp;L beinhalten Schlussgewinne, Finanzierungsraten und abgezogene Transaktionsgebühren (Taker 0,06 % / Maker 0,019 %).${q.np?' Teilgewinne: '+q.np+'× geschlossen.':''}</p><button class="b" style="background:#fff;color:#000;border-radius:28px;height:52px;font-size:17px" onclick="cl()">Bestätigen</button>`)}
 function fxNorm(q){if(!q.ptp)q.ptp=[];if(q.fee==null)q.fee=0;if(q.fe==null)q.fe=q.fee;if(q.rp==null)q.rp=0;if(q.cg==null)q.cg=0;if(!q.mq)q.mq=q.q;if(!q.mode)q.mode='Isolated';if(!q.u)q.u=q.t||Date.now();return q}
 /* ---------- Formular ---------- */
 const fxInfoI='<svg width="14" height="14" viewBox="0 0 14 14" style="flex:none"><circle cx="7" cy="7" r="7" fill="#8a8e97"/><path d="M7 6v4M7 3.5v1.2" stroke="#0a0b0d" stroke-width="1.6"/></svg>';
@@ -371,6 +375,7 @@ return `<div class="fohd"><span onclick="go('trade')" style="font-size:24px;padd
 .pch{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.pch b{font-size:17.5px;font-weight:700;display:flex;align-items:center;gap:7px}.pch b svg{margin-top:1px}.pch span{display:flex;gap:20px;color:#8e9097;align-items:center}
 .pct{display:flex;gap:7px;margin:0 0 4px}.pct span{display:inline-flex;align-items:center;gap:3px;height:24px;padding:0 8px;border-radius:8px;border:1px solid #232529;background:#141518;color:#a5a8b0;font-size:12.5px;font-weight:500}
 .pct span.tl{background:rgba(79,180,214,.1);border-color:rgba(79,180,214,.45)}.pct span.tl.sh{background:rgba(234,69,121,.1);border-color:rgba(234,69,121,.45)}.pct .lv u{border-bottom:1px dashed currentColor;font-size:12.5px;color:inherit;display:inline-block;line-height:14px}
+.rrow{display:flex;justify-content:space-between;gap:10px;font-size:15.5px;line-height:1.4;margin:0 0 12px}.rrow>span:last-child{text-align:right}
 .pcg{display:grid;grid-template-columns:1fr 1fr 1fr;margin:12px 0}.pcg.two{grid-template-columns:1fr auto}
 .pcg>div:last-child{text-align:right}.pcg>div:last-child u,.pcg>div:last-child .pcl{margin-left:auto}
 .pcg u{font-size:10.5px;font-weight:400;margin-bottom:5px;line-height:13px}
