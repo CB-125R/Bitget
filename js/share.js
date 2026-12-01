@@ -36,7 +36,7 @@ if(SHO.lev){sep();c.fillStyle=acc;c.fillText(q.lev+'x',x,40)}
 c.fillStyle='#fff';c.font=F(46,800);c.fillText(`${u<0?'-':''}${f(Math.abs(roe))}%`,16,104);let y=104;
 if(SHO.pnl){y+=28;c.font=F(15,500);c.fillStyle='#e9eaee';c.fillText(`${u>=0?'+':'-'}${f(Math.abs(u),4)} USDT`,16,y)}
 if(SHO.px){y+=40;c.font=F(13.5);c.fillStyle='#8d9097';c.fillText('Einstiegspreis',16,y);c.fillText('Richtpreis',172,y);c.font=F(14.5,600);c.fillStyle='#e9eaee';c.fillText(f(q.e,k),16,y+20);c.fillText(f(p,k),172,y+20)}
-c.restore();{const d=new Date(),z=n=>String(n).padStart(2,'0'),o=-d.getTimezoneOffset()/60;c.font=F(12);c.fillStyle='#a3a6ad';c.fillText(`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}  (UTC${o>=0?'+':''}${o})`,47,36)}c.font=F(9);c.fillStyle='rgba(160,163,170,.55)';c.textAlign='right';c.fillText('Simulation',W-12,H-10);c.textAlign='left'}
+c.restore();{const d=new Date(),z=n=>String(n).padStart(2,'0'),o=-d.getTimezoneOffset()/60;c.font=F(12);c.fillStyle='#a3a6ad';c.fillText(`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}  (UTC${o>=0?'+':''}${o})`,47,36)}}
 function shBlob(){return new Promise(r=>{const cv=document.getElementById('shc');if(!cv)return r(null);cv.toBlob(b=>r(b),'image/png')})}
 async function shSave(){const b=await shBlob();if(!b)return;const fl=new File([b],'trade.png',{type:'image/png'});
 try{if(navigator.canShare&&navigator.canShare({files:[fl]})){await navigator.share({files:[fl]});return}}catch(e){if(e&&e.name=='AbortError')return}
