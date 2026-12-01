@@ -69,8 +69,7 @@ PG.home=()=>{document.documentElement.classList.toggle('hcc',U.hc=='Community');
 <div class="grid">${['BTC','ETH','SOL','XRP'].map(s=>`<div class="cd" onclick="op2('${s}',1)"><div style="display:flex;justify-content:space-between"><span>${s} <small>Krypto</small></span><span data-hs="${s}">${sp(s)}</span></div><div style="margin-top:8px"><b style="font-size:17px;font-family:'Roboto Condensed',Roboto,sans-serif" data-hp="${s}">${ld()?'--':f(P[s].p,P[s].k)}</b> <small data-hc="${s}" class="${col(chg(s))}">${chg(s)>=0?'+':''}${f(chg(s))}%</small></div></div>`).join('')}</div>
 <div class="hpw" id="hpw">${tipH(U.hpi)}</div>
 ${tb(['Favoriten','Spot','Futures','Aktien','Rohstoffe','Indizes'],'ho',U.ho,x=>x=='Aktien'?'Aktien<i class="dot"></i>':x)}${ch3()}<div id="hml">${hml()}</div><div class="hmore" onclick="go('markt')">Mehr sehen <svg width="14" height="12" viewBox="0 0 14 12"><path d="M1 6h11M8 2l4 4-4 4" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></div>
-<div class="hsep2"></div><div class="hct" id="hct">${HCT.map(t=>`<span data-t="${t}" class="${U.hc==t?'on':''}" onclick="hcSel('${t}')">${t}</span>`).join('')}</div><div id="hcb" class="hin">${hcBody(U.hc)}</div>
-<div class="hfab" onclick="go('trade','BTC')"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M10 2v16M2 10h16" stroke="#000" stroke-width="2.2" stroke-linecap="round"/></svg></div>`};
+<div class="hsep2"></div><div class="hct" id="hct">${HCT.map(t=>`<span data-t="${t}" class="${U.hc==t?'on':''}" onclick="hcSel('${t}')">${t}</span>`).join('')}</div><div id="hcb" class="hin">${hcBody(U.hc)}</div>`};
 const hml=()=>['Aktien','Rohstoffe','Indizes'].includes(U.ho)?(U.ho=='Rohstoffe'?cm():''):(U.ho=='Favoriten'?S.fav:Object.keys(P)).map(s=>rw(s,U.ho!='Spot')).join('');
 /* Live-Aktualisierung ohne Neuaufbau (Animationen laufen weiter) */
 window.homeUpd=function(){if(U.tab!='home')return;const tv=typeof tot=='function'?tot():0,a=document.getElementById('htot'),b=document.getElementById('heur');if(a)a.textContent=f(tv/P.BTC.p,4);if(b)b.textContent='≈ '+f(tv*EUR)+' EUR';
@@ -83,7 +82,7 @@ setInterval(()=>{if(U.tab=='home'&&!document.getElementById('ov'))hpGo(1)},4500)
 /* Wischen auf dem Tipp-Karussell */
 let px=0;addEventListener('touchstart',e=>{const t=e.target.closest&&e.target.closest('#hpw');px=t?e.touches[0].clientX:null},{passive:true});addEventListener('touchend',e=>{if(px==null)return;const dx=e.changedTouches[0].clientX-px;if(Math.abs(dx)>40)hpGo(dx<0?1:-1);px=null},{passive:true});
 const st=document.createElement('style');st.textContent=`
-.htop{position:sticky;top:0;z-index:6;background:var(--bg);margin:-8px -15px 0;padding:8px 15px 8px}
+.htop{position:sticky;top:0;z-index:6;background:var(--bg);margin:0 -15px;padding:8px 15px}
 .hsr{display:block;height:20px;overflow:hidden;flex:1}.hsr>span{display:block}.hsr i{display:block;height:20px;line-height:20px;font-style:normal}
 .hqa{justify-content:space-around}.hqa>div{flex:0 0 24%;text-align:center;white-space:nowrap;font-size:12.5px}
 .hpw{position:relative;height:96px;margin:6px 0 22px;overflow:hidden;border-radius:14px}
