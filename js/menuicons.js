@@ -1,0 +1,28 @@
+/* Eigene Symbole für das Menü (weiße Flächen-Piktogramme) */
+const MIC={
+apr:'<path d="M9 3h5l-1.6 3h-1.8z"/><path d="M10.4 7h2.6c4 2.4 6 6 6 9.5 0 3-2 4.5-6.9 4.5S5 19.5 5 16.5C5 13 7 9.4 10.4 7z"/><path d="M8.5 16l2.6-2.6 1.8 1.8 2.8-3" stroke="#090909" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 2l.7 1.6 1.6.7-1.6.7L19 6.6l-.7-1.6-1.6-.7 1.6-.7z"/>',
+gift:'<rect x="3" y="7" width="18" height="4" rx="1"/><rect x="4.5" y="12" width="15" height="9" rx="1"/><path d="M12 7v14" stroke="#090909" stroke-width="2"/><path d="M12 7C10 3 6 3.5 7.5 6 8.5 7 12 7 12 7zm0 0c2-4 6-3.5 4.5-1-1 1-4.5 1-4.5 1z"/>',
+pool:'<path d="M4 7l6-4 3 3-6 4z"/><path d="M10 9l10 10-2 2L8 11z"/><path d="M14 3l7 7-3 1-5-5z"/><path d="M3 12l2 2M2 16l3-1" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>',
+edit:'<path d="M4 6h8v2H6v10h10v-6h2v8H4z"/><path d="M18 3l3 3-8 8H10v-3z"/>',
+ticket:'<path d="M3 6h18v4a2 2 0 000 4v4H3v-4a2 2 0 000-4z"/><path d="M12 8v2M12 14v2" stroke="#090909" stroke-width="1.8" stroke-linecap="round"/>',
+shield:'<path d="M12 2l8 3v6c0 5.5-3.5 9.5-8 11-4.5-1.5-8-5.5-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#090909" stroke-width="2" fill="none" stroke-linecap="round"/>',
+ref:'<circle cx="9" cy="8" r="4"/><path d="M2 20c0-4 3.2-7 7-7s7 3 7 7z"/><path d="M19 8v6M16 11h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+p2p:'<circle cx="7" cy="6.5" r="3"/><circle cx="16" cy="9" r="3"/><path d="M1.5 16a5.5 5.5 0 0111 0v1h-11z"/><path d="M10.5 19.5a5.5 5.5 0 0111 0V21h-11z"/>',
+sell:'<circle cx="12" cy="12" r="9"/><path d="M8 12h8" stroke="#090909" stroke-width="2.4" stroke-linecap="round"/>',
+swap:'<path d="M7 3h10l5 9-5 9H7l-5-9z"/><path d="M13 6l-5 7h4l-1 5 5-7h-4z" fill="#090909"/>',
+dep:'<path d="M12 3a9 9 0 100 18A9 9 0 0012 3z"/><path d="M9 9l3 3 3-3" stroke="#090909" stroke-width="2" fill="none"/><path d="M18 13v6M15.5 16.5L18 19l2.5-2.5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
+card:'<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 9h18" stroke="#090909" stroke-width="2"/><path d="M12 13l3 2.5-3 2.5" stroke="#090909" stroke-width="1.8" fill="none"/>',
+party:'<path d="M3 21l5-13 8 8z"/><path d="M14 3l1 3M19 4l-2 2.5M21 9h-3M12 6l1 1" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>',
+hub:'<path d="M7 3h10l5 9-5 9H7l-5-9z"/><text x="12" y="14.5" text-anchor="middle" font-size="6.5" font-weight="900" font-style="italic" fill="#090909">NEW</text>',
+pay:'<circle cx="12" cy="9" r="6"/><text x="12" y="12" text-anchor="middle" font-size="8.5" font-weight="800" fill="#090909">$</text><path d="M3 15l9 5 9-5v3l-9 5-9-5z"/>',
+club:'<path d="M3 7l4.5 4L12 4l4.5 7L21 7v12H3z"/><path d="M12 12l2.5 2.5L12 17l-2.5-2.5z" fill="#090909"/>',
+pairs:'<circle cx="10" cy="10" r="7"/><path d="M10 6l1.3 2.7 2.7 1.3-2.7 1.3L10 14l-1.3-2.7L6 10l2.7-1.3z" fill="#090909"/><path d="M16 9.5a7 7 0 01-6.5 10.5A6.5 6.5 0 1016 9.5z"/>',
+usdtm:'<rect x="9" y="3" width="12" height="18" rx="1.5"/><path d="M12 7h6" stroke="#090909" stroke-width="2"/><rect x="3" y="9" width="4" height="12" rx="1"/>',
+lpool:'<path d="M4 7l6-4 3 3-6 4z"/><path d="M10 9l7 7-2 2-7-7z"/><path d="M14 3l7 7-3 1-5-5z"/><circle cx="18" cy="18" r="4"/><path d="M18 16l2 2-2 2-2-2z" fill="#090909"/>',
+buy:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8" stroke="#090909" stroke-width="2.4" stroke-linecap="round"/>',
+bots:'<rect x="5" y="4" width="14" height="16" rx="3"/><path d="M2 10v4M22 10v4" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M8.5 10l1.5 1.5L8.5 13 7 11.5zM15.5 10l1.5 1.5-1.5 1.5-1.5-1.5z" fill="#090909"/>',
+mio:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><circle cx="17" cy="17" r="4"/><path d="M5 8l2-2 2 2" stroke="#090909" stroke-width="1.6" fill="none"/>',
+ai:'<rect x="3" y="4" width="18" height="16" rx="4"/><text x="12" y="16" text-anchor="middle" font-size="9.5" font-weight="900" fill="#090909">AI</text>',
+scr:'<rect x="3" y="6" width="5" height="12" rx="1"/><path d="M5.5 3v3M5.5 18v3" stroke="#fff" stroke-width="2"/><circle cx="15" cy="12" r="6"/><circle cx="15" cy="12" r="3.2" fill="#090909"/><path d="M19 16l3 3" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>',
+mcp:'<path d="M4 9h4V6a2 2 0 014 0v3h4v4h3a2 2 0 010 4h-3v4H4z"/>'};
+const mic=k=>`<svg width="26" height="26" viewBox="0 0 24 24" fill="#fff">${MIC[k]}</svg>`;
