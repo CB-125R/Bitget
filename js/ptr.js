@@ -15,14 +15,14 @@ const app=document.getElementById('app'),pgEl=()=>document.getElementById('pg');
 let y0=0,x0=0,arm=0,act=0,d=0,busy=0,mv=[],top0=0,snap=0,noclk=0;
 const rub=x=>78*(1-Math.exp(-x/150));
 function split(){const p=pgEl();if(!p)return[];const k=[...p.children];let i=k.findIndex(c=>c.classList.contains('hfix'));if(i<0)i=0;return k.slice(i+1)}
-function setD(v,anim){d=v;mv=split();mv.forEach(el=>{el.style.transition=anim?'transform .34s cubic-bezier(.2,.8,.2,1)':'none';el.style.transform=v>0.5?`translateY(${v}px)`:''});
-sp.style.transition=anim?'opacity .25s, top .34s cubic-bezier(.2,.8,.2,1)':'none';sp.style.top=(top0+v-44)+'px';
-if(!busy){sp.style.opacity=String(Math.min(1,Math.max(0,(v-10)/26)));
+function setD(v,anim){d=v;mv=split();mv.forEach(el=>{el.style.transition=anim?(anim==2?'transform .55s cubic-bezier(.25,.8,.25,1)':'transform .34s cubic-bezier(.2,.8,.2,1)'):'none';el.style.transform=v>0.5?`translateY(${v}px)`:''});
+if(anim!=2)sp.style.transition=anim?'opacity .25s, top .34s cubic-bezier(.2,.8,.2,1)':'none';else sp.style.transition='opacity .5s ease, transform .5s ease, top .55s cubic-bezier(.25,.8,.25,1)';sp.style.top=(top0+v-44)+'px';
+if(!busy&&anim!=2){if(!anim)sp.style.transform='';sp.style.opacity=String(Math.min(1,Math.max(0,(v-10)/26)));
 const s=v>=TH;if(s&&!snap){snap=1;try{hap()}catch(e){}}else if(!s)snap=0;spread(Math.min(1,v/64))}}
 function clear(){mv.forEach(el=>{el.style.transition='';el.style.transform=''});mv=[]}
 function back(){busy=0;setD(0,1);setTimeout(()=>{if(!act&&!busy&&d==0)clear()},380)}
 function refresh(){busy=1;sp.style.opacity='1';sp.classList.add('mrg');spread(0);setD(56,1);
-setTimeout(()=>{sp.classList.add('prs');setTimeout(()=>{sp.classList.remove('prs','mrg');sp.style.transition='opacity .2s, top .34s cubic-bezier(.2,.8,.2,1)';sp.style.opacity='0';back()},1250)},200)}
+setTimeout(()=>{sp.classList.add('prs');setTimeout(()=>{sp.classList.remove('prs','mrg');sp.style.transition='opacity .5s ease, transform .5s ease';sp.style.opacity='0';sp.style.transform='scale(.82)';setTimeout(()=>{busy=0;setD(0,2);setTimeout(()=>{if(!act&&!busy&&d==0){clear();sp.style.transform=''}},560)},180)},1250)},200)}
 const keep=()=>{if((act||busy)&&d>0)setD(d,0)};
 new MutationObserver(keep).observe(document.body,{childList:true});const pgo=pgEl();if(pgo)new MutationObserver(keep).observe(pgo,{childList:true});
 const inApp=t=>t&&t.closest&&t.closest('#app');
