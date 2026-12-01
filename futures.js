@@ -214,14 +214,21 @@ else if(t=='Gestaffelte Order')h+=fxFld('sca','Preis von',U.sca||'',"U.sca=this.
 else if(t=='Iceberg')h+=fxPriceRow()+fxFld('vis','Sichtbare Menge('+U.sym+')',U.vis||'',"U.vis=this.value");
 else if(t=='TWAP')h+=fxFld('twd','Dauer (Minuten)',U.twd||'',"U.twd=this.value")+fxFld('twn','Anzahl Teile (2–20)',U.twn||'',"U.twn=this.value",'','numeric');
 return h+fxQtyRow()+fxTpBlock()}
-function fxCloseForm(){const t=U.cfmt,lq=fxPosOf('L'),sq=fxPosOf('S'),mxq=Math.max(lq?lq.q:0,sq?sq.q:0);
-const seg=`<div class="in fxs" onclick="fxCTypeSheet()">${fxInfoI}<b>${t}</b><i class="tri"></i></div>`,pr=t=='Limit'?`<div style="display:flex;gap:8px">${U.bbo?fxBboSel():`<div class="in" style="display:flex;align-items:center;flex:1.5"><div style="flex:1;min-width:0"><small>Preis</small><input value="${U.cpx||P[U.sym].p.toFixed(P[U.sym].k)}" oninput="U.cpx=this.value" inputmode="decimal"></div></div>`}${fxBbo()}</div>`:`<div class="in mu fxdis">Zum Marktpreis ausfüllen</div>`;
-return seg+pr+`<div class="in amt" style="display:flex;align-items:center"><div style="flex:1;min-width:0"><small class="lb2">Betrag(${U.sym})</small><input id="cqt" value="${U.cfp!=null?U.cfp+'%':U.cq||''}" placeholder="Betrag" onfocus="U.cfp=null" oninput="U.cq=this.value;U.cfp=null" inputmode="decimal"></div><b style="padding-left:6px">${U.sym}</b></div>${rng('cpc',0,100,1,U.cfp||0,[0,25,50,75,100],'fxCpct','%')}`}
+function fxCstp(d){const k=fxK(U.sym);U.cpx=((num(U.cpx)||P[U.sym].p)+d*Math.pow(10,-k)).toFixed(k);const e=$('#cpxi');if(e)e.value=U.cpx}
+function fxCsubT(){const B=x=>`<span style="color:#4fb4d6">${x}</span>`,Rr=x=>`<span style="color:#ea4579">${x}</span>`,sl='<span style="color:var(--mu)"> / </span>',d=fxD(U.sym),L=fxPosOf('L'),Sh=fxPosOf('S');
+const v=q=>U.cfp!=null?fxFl(q.q*U.cfp/100,d):Math.min(q.q,fxFl(num(U.cq),d));if(U.cfp==null&&!(num(U.cq)>0))return '';
+const a=[];if(Sh)a.push(B(f(v(Sh),d)));if(L)a.push(Rr(f(v(L),d)));if(!a.length)return '';
+return '<span style="color:var(--mu)">≈</span> '+a.join(sl)+' <u style="display:inline;font-size:inherit;color:var(--mu)">'+U.sym+'</u>'}
+function fxCsub(){const e=$('#fxcs');if(e)e.innerHTML=fxCsubT()}
+function fxCqIn(v){U.cq=v;U.cfp=null;fxCsub();const r=$('#cpc');if(r){const i=r.querySelector('input');i.value=0;rgi(i,1)}}
+function fxCloseForm(){const t=U.cfmt;
+const seg=`<div class="in fxs" onclick="fxCTypeSheet()">${fxInfoI}<b>${t}</b><i class="tri"></i></div>`,pr=t=='Limit'?`<div style="display:flex;gap:8px">${U.bbo?fxBboSel():`<div class="in" style="display:flex;align-items:center;flex:1.5"><div style="flex:1;min-width:0"><small>Preis</small><input id="cpxi" value="${U.cpx||P[U.sym].p.toFixed(P[U.sym].k)}" oninput="U.cpx=this.value" inputmode="decimal"></div><b onclick="fxCstp(-1)" style="padding:0 8px 0 2px">−</b><i style="flex:none;width:1px;height:20px;background:#3c3d42"></i><b onclick="fxCstp(1)" style="padding:0 4px 0 8px">+</b></div>`}${fxBbo()}</div>`:`<div class="in mu fxdis">Zum Marktpreis ausfüllen</div>`;
+return seg+pr+`<div class="in amt"><div style="flex:1;min-width:0"><small class="lb2">Betrag(${U.sym})</small><input id="cqt" value="${U.cfp!=null?U.cfp+'%':U.cq||''}" placeholder="Betrag" onfocus="if(U.cfp!=null){U.cq='';U.cfp=null;this.value='';fxCsub()}" oninput="fxCqIn(this.value)" inputmode="decimal"></div></div><div id="fxcs" class="fxqs">${fxCsubT()}</div>${rng('cpc',0,100,1,U.cfp||0,[0,25,50,75,100],'fxCpct','%')}`}
 /* ---------- #bt ---------- */
 const fxBtRow=(a,b)=>`<div class="ln"><u>${a}</u><span>${b}</span></div>`;
 const _bt0=bt;
 bt=function(){if(U.ft!='Futures')return _bt0();const s=U.sym,p=P[s].p,k=fxK(s),d=fxD(s);
-if(U.oc=='Schließen'){const L=fxPosOf('L'),Sh=fxPosOf('S');return fxBtRow('Schließbar (Long)',(L?f(L.q,d):'0')+' '+s)+`<button class="b bu" onclick="fxCloseGo('L')">Long schließen</button>`+fxBtRow('Schließbar (Short)',(Sh?f(Sh.q,d):'0')+' '+s)+`<button class="b br" onclick="fxCloseGo('S')">Short schließen</button>`}
+if(U.oc=='Schließen'){const L=fxPosOf('L'),Sh=fxPosOf('S'),none=!L&&!Sh;return (U.cfmt=='Markt'?fxBtRow('Slippage','<span onclick="fxSlipSheet()">Deaktiviert ▾</span>'):'')+(Sh||none?fxBtRow('Max schließen',(Sh?f(Sh.q,d):'0.00')+' '+s)+`<button class="b bu" onclick="fxCloseGo('S')">Short schließen</button>`:'')+(L||none?fxBtRow('Max schließen',(L?f(L.q,d):'0.00')+' '+s)+`<button class="b br" onclick="fxCloseGo('L')">Long schließen</button>`:'')}
 const ep=fxEntryPx(),mk=U.fmt=='Markt'||U.fmt=='Trigger'&&U.exT=='Markt';
 const side=sd=>{const q=fxQty(sd),lev=fxLev(sd),m=q*ep/lev,lq=q>0?f(fxLiqRaw(sd,ep,q,m,S.mode),k):'--';
 return fxBtRow('Max öffnen',f(fxMax(sd,ep),d)+' '+s)+(q>0?fxBtRow('Geschätzter Liq.-Preis',`<span class="${sd=='L'?'cu':'cr'}">${lq}</span> USDT`):'')};
@@ -419,5 +426,5 @@ return `<div class="fohd"><span onclick="go('trade')" style="font-size:24px;padd
 .fxrow{height:32px;font-size:14px}.fxrow .mu{color:var(--mu)}.fxrow span:last-child{text-align:right}
 #ov .sh{background:#17181b}.sh .tags span{background:var(--in)}`;document.head.appendChild(s)})();
 S.pos.forEach(fxNorm);
-function fxCpct(v){U.cfp=v>0?+v:null;U.cq='';const i=$('#cqt');if(i)i.value=v>0?v+'%':''}
+function fxCpct(v){U.cfp=v>0?+v:null;U.cq='';const i=$('#cqt');if(i)i.value=v>0?v+'%':'';fxCsub()}
 R();
