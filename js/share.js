@@ -10,15 +10,18 @@ cp:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" st
 sh:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 002 2h10a2 2 0 002-2v-6"/></svg>',
 st:'<svg width="26" height="26" viewBox="0 0 24 24" fill="#0b0c0e"><path d="M12 2.5l2.6 6.2 6.7.6-5.1 4.4 1.6 6.6L12 16.8 6.2 20.3l1.6-6.6L2.7 9.3l6.7-.6z"/></svg>',
 mr:'<svg width="28" height="8" viewBox="0 0 28 8" fill="#fff"><circle cx="4" cy="4" r="3"/><circle cx="14" cy="4" r="3"/><circle cx="24" cy="4" r="3"/></svg>'};
-sheet(`${fxGrab}<div class="shcv"><canvas id="shc"></canvas></div><p id="shh" style="display:none;text-align:center;color:var(--mu);font-size:12.5px;line-height:1.5;margin:-6px 16px 10px">Vorlage fehlt noch: <b>share-bg.png</b> ins Repository legen.</p>
+sheet(`${fxGrab}<div class="shcv"><canvas id="shc"></canvas></div><p id="shh" style="display:none;text-align:center;color:var(--mu);font-size:12.5px;line-height:1.5;margin:-6px 16px 10px">Vorlage fehlt noch: <b>share-bg-long.png</b> bzw. <b>share-bg-short.png</b> ins Repository legen.</p>
 <div class="shcks">${ck('lev','Hebelwirkung')}${ck('pnl','P&amp;L-Betrag')}${ck('px','Preis')}</div>
 <div class="shbts">${bt(I.sv,'Speichern','shSave()')}${bt(I.cp,'Kopieren','shCopy()')}${bt(I.sh,'Teilen','shShare()')}${bt(I.st,'Platzhalter',"toast('Platzhalter')",'cy')}${bt(I.mr,'Mehr',"toast('Platzhalter')")}</div>`);
 requestAnimationFrame(shDraw)}
 function shRR(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
-let SHT=null;(function(){const tr=['share-bg.png','share-bg.jpg','share-bg.jpeg'];let i=0;const nx=()=>{if(i>=tr.length){shDraw();return}const im=new Image();im.onload=()=>{SHT=im;shDraw()};im.onerror=()=>{i++;nx()};im.src=tr[i]+'?v='+Date.now()};nx()})();
+/* Vorlagen je Richtung aus dem Repository: share-bg-long.* für Long, share-bg-short.* für Short */
+const SHTS={L:null,S:null};(function(){const ld=(sd,names)=>{const ex=['png','jpg','jpeg'],tr=[];names.forEach(n=>ex.forEach(e=>tr.push(n+'.'+e)));let i=0;const nx=()=>{if(i>=tr.length)return;const im=new Image();im.onload=()=>{SHTS[sd]=im;shDraw()};im.onerror=()=>{i++;nx()};im.src=tr[i]+'?v='+Date.now()};nx()};
+ld('L',['share-bg-long','Share-bg-Long','share-bg-Long','Share-bg-long']);ld('S',['share-bg-short','Share-bg-Short','share-bg-Short','Share-bg-short'])})();
 function shDraw(){const cv=document.getElementById('shc');if(!cv)return;const W=308,H=308,D=3;
 cv.width=W*D;cv.height=H*D;cv.style.width=W+'px';cv.style.height=H+'px';const c=cv.getContext('2d');c.scale(D,D);
 c.fillStyle='#07080a';shRR(c,0,0,W,H,14);c.fill();
+const q0=S.pos.find(x=>x.id==SHQ),SHT=q0?SHTS[fxL(q0)?'L':'S']:null;
 if(SHT){c.save();shRR(c,0,0,W,H,14);c.clip();const s=Math.max(W/SHT.width,H/SHT.height),iw=SHT.width*s,ih=SHT.height*s;c.drawImage(SHT,(W-iw)/2,(H-ih)/2,iw,ih);c.restore()}
 c.strokeStyle='#24262b';c.lineWidth=1;shRR(c,.5,.5,W-1,H-1,14);c.stroke();
 const h=document.getElementById('shh');if(h)h.style.display=SHT?'none':'block';
