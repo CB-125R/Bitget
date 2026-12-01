@@ -33,10 +33,10 @@ RHs[hk]={A,base,L:inside?{o:L[1]}:null};RP.key=''}catch(e){delete RHs[hk]}}
 async function rpEnsure(){if(RP.busy||!RPN)return;RP.busy=1;try{const v=RPN(),lim=Math.min(Date.now(),v+40*6e4);for(const s of Object.keys(P)){const m=RC[s];if(!m||!m.hi||m.hi>=lim||m.hi+6e4>Date.now()-6e4)continue;await rpFetchMin(s,Math.min(Date.now(),m.hi+200*6e4))}}catch(e){}RP.busy=0}
 async function rpStart(t0){const bt=$('#rpb');if(bt)bt.textContent='Lade Daten …';RP.err='';
 try{for(const s of Object.keys(P)){RC[s]=null;delete RC[s];await rpFetchMin(s,Math.min(Date.now(),t0+120*6e4));const ok=rpPx(s,t0);if(ok==null)throw new Error('Keine Kursdaten für '+s+' ab diesem Zeitpunkt')}
-Object.keys(RHs).forEach(k=>delete RHs[k]);S.rp={on:1,t0,w0:Date.now(),sp:1,pause:0};rpAct();save();rpSnap();applyFile(FS.p||parseTrades(FS.txt||''));RP.key='';rpTick();U.rpm='';toast('Wiedergabe gestartet');R()}
+await rpLog('# Wiedergabe gestartet am '+rpFmt(Date.now())+' – Chart und Kurse ab '+rpFmt(t0));Object.keys(RHs).forEach(k=>delete RHs[k]);S.rp={on:1,t0,w0:Date.now(),sp:1,pause:0};rpAct();save();rpSnap();applyFile(FS.p||parseTrades(FS.txt||''));RP.key='';rpTick();U.rpm='';toast('Wiedergabe gestartet');R()}
 catch(e){RP.err=e.message||'Daten nicht erreichbar';toast(RP.err);if(bt)bt.textContent='Wiedergabe starten'}}
 function rpSnap(){for(const s of Object.keys(P)){const o=P[s],a=rpPx(s,(RPN?RPN():Date.now())-864e5);const p=rpPx(s,RPN());o.o=a!=null?a:(p!=null?p:o.o);if(p!=null){o.p=p;o.l=p}}}
-function rpStop(){S.rp=null;RPN=null;RP.key='';save();toast('Wiedergabe beendet');syncF(1).then(()=>{Object.keys(P).forEach(genC);lv();lk();R()})}
+async function rpStop(){const v=rpNow();S.rp=null;RPN=null;RP.key='';save();toast('Wiedergabe beendet');await rpLog('# Wiedergabe beendet am '+rpFmt(Date.now())+' – erreichte Zeit '+rpFmt(v));syncF(1).then(()=>{Object.keys(P).forEach(genC);lv();lk();R()})}
 function rpSpeed(x){const r=S.rp;if(!r)return;const v=rpNow();r.t0=v;r.w0=Date.now();r.sp=x;save();R()}
 function rpPause(){const r=S.rp;if(!r)return;if(r.pause){r.t0=r.vp;r.w0=Date.now();r.pause=0}else{r.vp=rpNow();r.pause=1}save();R()}
 const rpFmt=t=>{const d=new Date(t),z=n=>String(n).padStart(2,'0');return z(d.getDate())+'.'+z(d.getMonth()+1)+'.'+String(d.getFullYear()).slice(2)+' '+z(d.getHours())+':'+z(d.getMinutes())+':'+z(d.getSeconds())};
@@ -44,6 +44,7 @@ function rpTick(){if(!RPN)return;const v=RPN();let ch=0;for(const s of Object.ke
 const key=U.sym+'|'+U.tf+'|'+(TF[U.tf][0]?Math.floor(v/6e4):Math.floor(v/1e3));if(RP.key!=key){RP.key=key;rpBuild(U.sym)}else{const a=H[U.sym],z=a&&a[a.length-1];if(z){const p=P[U.sym].p;z.c=p;z.h=Math.max(z.h,p);z.l=Math.min(z.l,p)}}
 rpEnsure();const e=$('#rpt');if(e)e.textContent=rpFmt(v)+(S.rp.pause?' ⏸':'');const e2=$('#rpt2');if(e2)e2.textContent=rpFmt(v)+(S.rp.pause?' ⏸':'');
 if(v>=RP.nx&&FS.p){RP.nx=Infinity;applyFile(FS.p);R()}}
+const rpLog=msg=>ghOp(t=>addL(t,[msg]),'Wiedergabe-Notiz');
 function rpBanner(){return `<div class="bnr" style="color:#17b9d8"><span style="flex:1">Wiedergabe · <b id="rpt">${rpFmt(RPN())}</b></span><i onclick="go('sync')" style="font-style:normal;color:var(--mu)">Einstellungen</i></div>`}
 function rpCard(){const r=S.rp,on=r&&r.on,ls=x=>{const d=new Date(x),z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+'T'+z(d.getHours())+':'+z(d.getMinutes())},dv=U.rpd||ls(Date.now()-864e5);
 return `<div class="lc"><h5>Zeitreise (Wiedergabe)</h5><small style="font-weight:400;line-height:1.45;margin:0 0 8px;display:block">Wähle einen Zeitpunkt in der Vergangenheit. Chart, Kurse und Positionen starten dort und laufen in Echtzeit weiter. Spätere Kerzen und Trades werden nicht angezeigt. Während der Wiedergabe wird nichts in trades.txt geschrieben und es lösen keine automatischen Schließungen aus.</small>
