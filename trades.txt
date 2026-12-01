@@ -2,3 +2,5 @@ KONTO | Futures   | 4378
 FUTURES | 2026-11-21 07:15:00 | BTC | LONG | menge=0.06 | einstieg=55663 | hebel=3x | margin=1685.7302 | sl=55848.5 | gebuehr=2.04878736
 # [21.11.26 07:42:55] Limit-Order: LIMIT | 2026-11-21 07:42:55 | BTC | LONG | menge=0.1891 | preis=56800 | hebel=10x
 # [21.11.26 07:42:55] Konto Futures: Verfügbar 2,763.97 USDT | Eigenkapital 4,449.70 USDT
+# [21.11.26 07:43:13] Entfernt/geändert: LIMIT | 2026-11-21 07:42:55 | BTC | LONG | menge=0.1891 | preis=56800 | hebel=10x
+# [21.11.26 07:43:13] Konto Futures: Verfügbar 2,764.27 USDT | Eigenkapital 4,450.00 USDT
