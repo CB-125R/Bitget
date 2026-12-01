@@ -18,6 +18,16 @@ let SHT=null,SHTE=0;(function(){const tr=['share-bg.png','share-bg.jpg','share-b
 function shDraw(){const cv=document.getElementById('shc');if(!cv)return;const W=310,D=3,H=SHT?Math.round(W*SHT.height/SHT.width):330;
 cv.width=W*D;cv.height=H*D;cv.style.width=W+'px';cv.style.height=H+'px';const c=cv.getContext('2d');c.scale(D,D);
 c.fillStyle='#07080a';shRR(c,0,0,W,H,16);c.fill();if(SHT){c.save();shRR(c,0,0,W,H,16);c.clip();c.drawImage(SHT,0,0,W,H);c.restore()}
+/* Werte der Position als Text, senkrecht mittig */
+const q=S.pos.find(x=>x.id==SHQ);if(q){const F=(z,w)=>`${w||400} ${z}px -apple-system,BlinkMacSystemFont,"SF Pro Text",Roboto,sans-serif`,L=fxL(q),k=fxK(q.s),p=P[q.s].p,u=fxUp(q),roe=u/fxIM(q)*100,acc=L?'#4fb4d6':'#ea4579',bh=196,y0=Math.round((H-bh)/2);
+c.fillStyle='#f39b1d';c.beginPath();c.arc(37,y0+22,19,0,7);c.fill();c.fillStyle='#fff';c.font=F(21,800);c.textAlign='center';c.fillText('₿',37,y0+30);c.textAlign='left';
+c.fillStyle='#f2f3f5';c.font=F(20,700);c.fillText(q.s+'USDT',68,y0+16);
+let x=68;c.font=F(15);c.fillStyle='#8d9097';c.fillText('Perpetual',x,y0+40);x+=c.measureText('Perpetual').width+12;
+const sep=()=>{c.fillStyle='#3a3d44';c.fillRect(x,y0+28,1,13);x+=13};sep();c.fillStyle=acc;c.font=F(15,600);const sd=L?'Long':'Short';c.fillText(sd,x,y0+40);x+=c.measureText(sd).width+12;sep();c.fillStyle=acc;c.fillText(q.lev+'x',x,y0+40);
+c.fillStyle='#fff';c.font=F(46,800);c.fillText(`${u<0?'-':''}${f(Math.abs(roe))}%`,16,y0+104);
+c.font=F(15,500);c.fillStyle='#e9eaee';c.fillText(`${u>=0?'+':'-'}${f(Math.abs(u),4)} USDT`,16,y0+132);
+c.font=F(13.5);c.fillStyle='#8d9097';c.fillText('Einstiegspreis',16,y0+172);c.fillText('Richtpreis',172,y0+172);c.font=F(14.5,600);c.fillStyle='#e9eaee';c.fillText(f(q.e,k),16,y0+192);c.fillText(f(p,k),172,y0+192);
+c.font=F(9);c.fillStyle='rgba(160,163,170,.55)';c.textAlign='right';c.fillText('Simulation',W-12,H-10);c.textAlign='left'}
 const h=document.getElementById('shh');if(h)h.style.display=SHT?'none':'block'}
 function shBlob(){return new Promise(r=>{const cv=document.getElementById('shc');if(!cv)return r(null);cv.toBlob(b=>r(b),'image/png')})}
 async function shSave(){const b=await shBlob();if(!b)return;const fl=new File([b],'trade.png',{type:'image/png'});
