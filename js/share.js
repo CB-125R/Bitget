@@ -28,7 +28,7 @@ const h=document.getElementById('shh');if(h)h.style.display=SHT?'none':'block';
 const q=S.pos.find(x=>x.id==SHQ);if(!q)return;
 const F=(z,w)=>`${w||400} ${z}px -apple-system,BlinkMacSystemFont,"SF Pro Text",Roboto,sans-serif`,L=fxL(q),k=fxK(q.s),p=P[q.s].p,u=fxUp(q),roe=u/fxIM(q)*100,acc=L?'#4fb4d6':'#ea4579';
 const bh=110+(SHO.pnl?28:0)+(SHO.px?62:0),sc=.62,y0=0;c.save();c.translate(16*(1-sc),(H-bh*sc)/2);c.scale(sc,sc);
-c.fillStyle='#f39b1d';c.beginPath();c.arc(37,22,19,0,7);c.fill();c.fillStyle='#fff';c.font=F(21,800);c.textAlign='center';c.fillText('₿',37,30);c.textAlign='left';
+c.fillStyle='#f39b1d';c.beginPath();c.arc(37,22,19,0,7);c.fill();c.save();c.translate(37,22);c.rotate(.24);c.fillStyle='#fff';c.font=F(26,800);c.textAlign='center';c.textBaseline='middle';c.fillText('₿',0,1);c.restore();
 c.fillStyle='#f2f3f5';c.font=F(20,700);c.fillText(q.s+'USDT',68,16);
 let x=68;c.font=F(15);c.fillStyle='#8d9097';c.fillText('Perpetual',x,40);x+=c.measureText('Perpetual').width+12;
 const sep=()=>{c.fillStyle='#3a3d44';c.fillRect(x,28,1,13);x+=13};sep();c.fillStyle=acc;c.font=F(15,600);const sd=L?'Long':'Short';c.fillText(sd,x,40);x+=c.measureText(sd).width+12;
@@ -36,7 +36,7 @@ if(SHO.lev){sep();c.fillStyle=acc;c.fillText(q.lev+'x',x,40)}
 c.fillStyle='#fff';c.font=F(46,800);c.fillText(`${u<0?'-':''}${f(Math.abs(roe))}%`,16,104);let y=104;
 if(SHO.pnl){y+=28;c.font=F(15,500);c.fillStyle='#e9eaee';c.fillText(`${u>=0?'+':'-'}${f(Math.abs(u),4)} USDT`,16,y)}
 if(SHO.px){y+=40;c.font=F(13.5);c.fillStyle='#8d9097';c.fillText('Einstiegspreis',16,y);c.fillText('Richtpreis',172,y);c.font=F(14.5,600);c.fillStyle='#e9eaee';c.fillText(f(q.e,k),16,y+20);c.fillText(f(p,k),172,y+20)}
-c.restore();{const d=new Date(),z=n=>String(n).padStart(2,'0'),o=-d.getTimezoneOffset()/60;c.font=F(12);c.fillStyle='#a3a6ad';c.fillText(`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}  (UTC${o>=0?'+':''}${o})`,47,36)}}
+c.restore();{const d=new Date(),z=n=>String(n).padStart(2,'0'),o=-d.getTimezoneOffset()/60;c.font=F(10.5);c.fillStyle='#a3a6ad';c.fillText(`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}  (UTC${o>=0?'+':''}${o})`,40,36)}}
 function shBlob(){return new Promise(r=>{const cv=document.getElementById('shc');if(!cv)return r(null);cv.toBlob(b=>r(b),'image/png')})}
 async function shSave(){const b=await shBlob();if(!b)return;const fl=new File([b],'trade.png',{type:'image/png'});
 try{if(navigator.canShare&&navigator.canShare({files:[fl]})){await navigator.share({files:[fl]});return}}catch(e){if(e&&e.name=='AbortError')return}
