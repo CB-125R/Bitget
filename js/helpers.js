@@ -5,6 +5,7 @@ const fE=()=>S.fb+S.pos.reduce((a,q)=>a+q.m+upl(q),0)+S.ord.reduce((a,o)=>a+o.m,
 const dt=t=>new Date(t).toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'});
 const toast=m=>{hap2();const e=$('#ts');e.textContent=m;e.style.opacity=1;setTimeout(()=>e.style.opacity=0,1800)};
 var RPN=null;
+const NOWT=()=>RPN?RPN():Date.now();
 const FUND_R=.0001,FUND_MS=288e5;
 const fundN=(a,b)=>Math.max(0,Math.floor(b/FUND_MS)-Math.floor(a/FUND_MS));
 const fundAmt=(side,q,e,a,b)=>(side=='L'?-1:1)*q*e*FUND_R*fundN(a,b);

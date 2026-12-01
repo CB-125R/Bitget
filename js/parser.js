@@ -43,5 +43,5 @@ async function syncF(force){try{const g=GH();let t=null,api=false;
 if(g.token){try{const r=await fetch('https://api.github.com/repos/'+g.repo+'/contents/trades.txt',{cache:'no-store',headers:{Authorization:'Bearer '+g.token,Accept:'application/vnd.github.raw+json'}});if(r.ok){t=await r.text();api=true}else if(r.status==404){t='';api=true}}catch(e){}}
 if(t===null&&!g.token){const l=lget();if(l!=null)t=l}
 if(t===null){const r=await fetch('trades.txt?'+Date.now(),{cache:'no-store'});FS.t=Date.now();if(!r.ok){FS.msg='Keine trades.txt gefunden ('+r.status+')';return}t=await r.text();if(FS.wr&&Date.now()-FS.wrT<3e5){if(t===FS.wr)FS.wr=null;else return}}else FS.wr=null;
-FS.t=Date.now();if(!force&&t===FS.txt)return;FS.txt=t;const p=parseTrades(t);FS.p=p;FS.err=p.err;FS.n=p.fut.length+p.spot.length;
+FS.t=Date.now();if(RPN&&RP.txt!=null)t=RP.txt;if(!force&&t===FS.txt)return;FS.txt=t;const p=parseTrades(t);FS.p=p;FS.err=p.err;FS.n=p.fut.length+p.spot.length;
 applyFile(p);FS.ok=1;FS.msg=g.token&&api?'Live mit GitHub verbunden':(lget()!=null?'Auf diesem Gerät gespeichert':'Gelesen aus trades.txt');R()}catch(e){FS.msg='Datei nicht erreichbar'}}

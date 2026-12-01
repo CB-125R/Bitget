@@ -17,11 +17,11 @@ else if(r.length>=2&&okey(r[0])){L[i]='KONTO | '+nm+' | '+fn2(v);done=true}}
 if(!done)L.push('KONTO | '+nm+' | '+fn2(v));return L.join('\n')}
 async function fOpen(side){const s=U.sym,q=num(U.qty),mk=U.mt=='Market',pr=P[s].p,px=mk?pr:num(U.px);if(!(q>0&&px>0))return toast('Betrag eingeben');
 if(!mk&&!(side=='L'?px>=pr:px<=pr)){return fLimit(side,px,q,S.lev,U.tpon?num(U.tp):0,U.tpon?num(U.sl):0)}
-if(typeof fxTier=='function'&&q*pr>fxTier(S.lev)+1e-6)return toast('Max. Öffnung bei '+S.lev+'x: '+f(fxTier(S.lev),0)+' USDT');if(q*pr/S.lev+q*pr*FEE_T>fAv()+1e-9)return toast('Nicht genug Guthaben');const o={t:Date.now(),s,side,q,e:pr,lev:S.lev,fee:q*pr*FEE_T,tp:U.tpon?num(U.tp):0,sl:U.tpon?num(U.sl):0,note:'live'};
+if(typeof fxTier=='function'&&q*pr>fxTier(S.lev)+1e-6)return toast('Max. Öffnung bei '+S.lev+'x: '+f(fxTier(S.lev),0)+' USDT');if(q*pr/S.lev+q*pr*FEE_T>fAv()+1e-9)return toast('Nicht genug Guthaben');const o={t:NOWT(),s,side,q,e:pr,lev:S.lev,fee:q*pr*FEE_T,tp:U.tpon?num(U.tp):0,sl:U.tpon?num(U.sl):0,note:'live'};
 if(await ghOp(t=>addL(t,[fLine(o)]),'Live '+(side=='L'?'Long ':'Short ')+s)){U.qty='';U.pct=0;R();toast('Order ausgeführt – in trades.txt gespeichert')}}
-async function fClose(ids,msg){const ps=ids.map(id=>S.pos.find(x=>x.id==id)).filter(Boolean);if(!ps.length)return toast('Keine Position');const now=Date.now();
+async function fClose(ids,msg){const ps=ids.map(id=>S.pos.find(x=>x.id==id)).filter(Boolean);if(!ps.length)return toast('Keine Position');const now=NOWT();
 if(await ghOp(t=>{ps.forEach(q=>{t=repLine(t,q.id,{x:P[q.s].p,tx:now,fa:q.q*P[q.s].p*FEE_T})});return t},msg||'Position schließen'))toast('Position geschlossen – gespeichert')}
-async function fRev(id){const q=S.pos.find(x=>x.id==id);if(!q)return;const p=P[q.s].p,now=Date.now(),o={t:now,s:q.s,side:q.side=='L'?'S':'L',q:q.q,e:p,lev:q.lev,tp:0,sl:0,fee:q.q*p*FEE_T,note:'live umgekehrt'};
+async function fRev(id){const q=S.pos.find(x=>x.id==id);if(!q)return;const p=P[q.s].p,now=NOWT(),o={t:now,s:q.s,side:q.side=='L'?'S':'L',q:q.q,e:p,lev:q.lev,tp:0,sl:0,fee:q.q*p*FEE_T,note:'live umgekehrt'};
 if(await ghOp(t=>addL(repLine(t,q.id,{x:p,tx:now,fa:q.q*p*FEE_T}),[fLine(o)]),'Position umkehren'))toast('Position umgekehrt – gespeichert')}
 async function fTps(id){const tp=num($('#ttp').value),sl=num($('#tsl').value);cl();if(await ghOp(t=>repLine(t,id,{tp,sl}),'TP/SL'))toast('TP/SL gespeichert')}
 function chkL(text,id){const ln=id-1e6,L=text.split(/\r?\n/),c=L[ln-1]!=null?parseTrades(L[ln-1]).fut[0]:null,b=fo(id);
@@ -29,21 +29,21 @@ if(!c||!b||c.s!=b.s||c.side!=b.side||Math.abs(c.q-b.q)>1e-9||Math.abs(c.e-b.e)>1
 function partLine(text,id,cq,px,now){const{L,c,ln}=chkL(text,id),r=cq/c.q,m=c.mg>0?c.mg:c.q*c.e/c.lev;
 const rest=Object.assign({},c,{q:c.q-cq,mg:m*(1-r),fee:c.fee*(1-r)}),done=Object.assign({},c,{q:cq,mg:m*r,fee:c.fee*r+cq*px*FEE_T,x:px,tx:now,tp:0,sl:0,note:((c.note?c.note+' ':'')+'teilweise geschlossen').trim()});
 L[ln-1]=fLine(rest);return addL(L.join('\n'),[fLine(done)])}
-async function fPart(id,cq,px){const q=S.pos.find(x=>x.id==id);if(!q)return false;px=px>0?px:P[q.s].p;if(cq>=q.q-1e-9)return fClose([id],'Position schließen');const now=Date.now();
+async function fPart(id,cq,px){const q=S.pos.find(x=>x.id==id);if(!q)return false;px=px>0?px:P[q.s].p;if(cq>=q.q-1e-9)return fClose([id],'Position schließen');const now=NOWT();
 const ok=await ghOp(t=>partLine(t,id,cq,px,now),'Teilweise schließen');if(ok)toast('Teilweise geschlossen – gespeichert');return ok}
 async function fMargin(id,nm){const q=S.pos.find(x=>x.id==id);if(!q)return false;const ok=await ghOp(t=>repLine(t,id,{mg:nm}),'Margin anpassen');if(ok)toast('Margin angepasst – gespeichert');return ok}
 async function fLimDel(id){const ln=id-2e6;const ok=await ghOp(t=>{const L=t.split(/\r?\n/),c=L[ln-1]!=null?parseTrades(L[ln-1]).lim[0]:null;if(!c)throw new Error('Datei hat sich geändert – bitte synchronisieren');L.splice(ln-1,1);return L.join('\n')},'Limit-Order stornieren');if(ok)toast('Limit-Order storniert')}
-async function fLimit(side,px,q,lev,tp,sl){const o={t:Date.now(),s:U.sym,side,q,e:px,lev,tp,sl,note:''};const ok=await ghOp(t=>addL(t,[limLine(o)]),'Limit-Order');if(ok){U.qty='';U.pct=0;R();toast('Limit-Order platziert')}return ok}
+async function fLimit(side,px,q,lev,tp,sl){const o={t:NOWT(),s:U.sym,side,q,e:px,lev,tp,sl,note:''};const ok=await ghOp(t=>addL(t,[limLine(o)]),'Limit-Order');if(ok){U.qty='';U.pct=0;R();toast('Limit-Order platziert')}return ok}
 let FAB=0,FAT=0;
-function fAuto(){if(RPN||FAB||GHB||Date.now()<FAT||typeof fxLiq!='function')return;
+function fAuto(){if(FAB||GHB||Date.now()<FAT||typeof fxLiq!='function')return;
 for(const q of S.pos){if(!q.f)continue;const p=P[q.s].p,L=q.side=='L';let x=0,why='';
 if(q.tp&&(L?p>=q.tp:p<=q.tp)){x=q.tp;why='Take Profit'}else if(q.sl&&(L?p<=q.sl:p>=q.sl)){x=q.sl;why='Stop Loss'}
 else{let lq=0;try{lq=fxLiq(q)}catch(e){}if(lq>0&&(L?p<=lq:p>=lq)){x=lq;why='Liquidation'}}
-if(!x)continue;FAB=1;const id=q.id,now=Date.now();
+if(!x)continue;FAB=1;const id=q.id,now=NOWT();
 ghOp(t=>repLine(t,id,{x,tx:now,fa:q.q*x*FEE_T}),why+' '+q.s).then(ok=>{FAB=0;if(ok)toast(why+' ausgelöst – '+q.s+' geschlossen');else FAT=Date.now()+30000});return}}
 async function fSpot(){const s=U.sym,q=num(U.qty),mk=U.mt=='Market',pr=P[s].p,px=mk?pr:num(U.px),B=U.sd=='B';if(!(q>0))return toast('Betrag eingeben');if(!mk&&(B?px<pr:px>pr))return toast('Limit nicht erreicht – nutze Market oder passe den Preis an');
 if(B){if(q*pr>S.su+1e-9)return toast('Nicht genug USDT – Spot-USDT unter Sync setzen')}else{const h=S.sh[s];if(!h||q>h.q+1e-12)return toast('Nicht genug '+s)}
-const o={t:Date.now(),s,B,q,p:pr,note:'live'},nsu=B?S.su-q*pr:S.su+q*pr;
+const o={t:NOWT(),s,B,q,p:pr,note:'live'},nsu=B?S.su-q*pr:S.su+q*pr;
 if(await ghOp(t=>setKonto(addL(t,[sLine(o)]),'spot',nsu),'Live Spot '+(B?'Kauf ':'Verkauf ')+s)){U.qty='';U.pct=0;R();toast('Order ausgeführt – gespeichert')}}
 async function saveKonto(){const a=num($('#kfb').value),b=num($('#ksu').value);if(await ghOp(t=>setKonto(setKonto(t,'fut',a),'spot',b),'Konten'))toast('Konten gespeichert')}
 function ghSave(){const repo=($('#ghr').value||'').trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$/,'').replace(/\/+$/,''),tk=($('#ght').value||'').trim(),token=tk||GH().token;
