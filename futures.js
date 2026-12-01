@@ -244,8 +244,8 @@ btabs=fu=>{const n=fu?S.pos.length:Object.keys(S.sh).length;return `<div class="
 const aaRow=()=>{const fu=U.ft=='Futures';return `${fu&&(U.pt=='Größe'||U.pt=='Orders')?`<div class="aa"><label><input type="checkbox" ${U.cur?'checked':''} onchange="U.cur=this.checked;R()">Aktuellen anzeigen</label><span class="fl" ${U.pt=='Größe'?'onclick="fxSortSheet()"':''}>${mi('flt')}</span><button class="wb" onclick="${U.pt=='Größe'?'allc()':'fxCancelAll()'}">${U.pt=='Größe'?'Alle schließen':'Alle stornieren'}</button></div>`:''}`};
 const _pl0=pl;
 pl=function(){if(U.ft!='Futures')return _pl0();S.pos.forEach(fxNorm);const cur=x=>!U.cur||x.s==U.sym;
-if(U.pt=='Größe'){const a=S.pos.filter(cur);return a.length?a.map(fxPcard).join(''):emp()}
-if(U.pt=='Orders'){fxVE.length=0;const a=S.ord.filter(cur),v=fxVirt().filter(x=>cur(x.q));return a.length||v.length?a.map(fxOrdCard).join('')+v.map(fxVCard).join(''):emp()}
+if(U.pt=='Größe'){const a=S.pos.filter(cur);return a.length?a.map(fxPcard).join(''):fxEmp()}
+if(U.pt=='Orders'){fxVE.length=0;const a=S.ord.filter(cur),v=fxVirt().filter(x=>cur(x.q));return a.length||v.length?a.map(fxOrdCard).join('')+v.map(fxVCard).join(''):fxEmp()}
 if(U.pt=='Assets'){const um=S.pos.reduce((a,q)=>a+fxUp(q),0),pm=S.pos.reduce((a,q)=>a+q.m,0),rs=S.ord.reduce((a,o)=>a+(o.m||0),0);return `<div class="pc">${fxBtRow('Verfügbar',f(fAv(),4)+' USDT')+fxBtRow('Positionsmargin',f(pm,4)+' USDT')+fxBtRow('Reserviert (Orders)',f(rs,4)+' USDT')+fxBtRow('Nicht realisierter G/V',`<span class="${col(um)}">${f(um,4)} USDT</span>`)+fxBtRow('Eigenkapital',f(S.fb+pm+rs+um+S.pos.reduce((a,q)=>a+fundLive(q),0),4)+' USDT')}</div>`}
 return emp()};
 /* ---------- Sheets ---------- */
@@ -456,4 +456,7 @@ if(tp&&(L?tp<=e:tp>=e))return toast('Take-Profit muss '+(L?'über':'unter')+' de
 if(o.f)fOrdEdit(o.id,{tp,sl},'TP/SL der Order').then(ok=>{if(ok){cl();toast('TP/SL gespeichert')}});else{o.tp=tp;o.sl=sl;save();cl();toast('Erfolgreich');R()}}
 
 const _pl2=pl;pl=function(){return aaRow()+_pl2()};
+/* Leerer Zustand für Größe und Orders */
+function fxEmp(){return `<div class="fxe"><svg width="64" height="56" viewBox="0 0 64 56"><path d="M17 4h26l4 4v26H17z" fill="#5d6068"/><path d="M22 13h16M22 19h10" stroke="#2a2c31" stroke-width="3" stroke-linecap="round"/><path d="M6 24h17l3 4h32l-6 26H12z" fill="#3a3c42"/></svg><b>Verfügbar: ${f(fAv(),2)} USDT</b><p>Überweisen Sie Assets auf Ihr Futures-Konto, um loszulegen, oder testen Sie das risikofreie Demo-Trading</p><div class="fxeb"><button onclick="go('sync')">Überweisen/Einzahlen</button><button onclick="toast('Du bist bereits im Demo-Trading')">Demo-Trading</button><button onclick="go('sync')">Futures-Auftakt</button></div></div>`}
+(function(){const s=document.createElement('style');s.textContent=`.fxe{display:flex;flex-direction:column;align-items:center;text-align:center;padding:34px 8px 30px}.fxe svg{margin-bottom:22px}.fxe b{font-size:15.5px;font-weight:700}.fxe p{color:var(--mu);font-size:14px;line-height:1.45;margin:8px 0 20px}.fxeb{display:flex;gap:8px;width:100%}.fxeb button{flex:1;font-size:12.5px!important;height:42px;border:0;border-radius:9px;background:#1c1d21;color:var(--tx);font-size:13px;font-weight:600;white-space:nowrap;padding:0 4px}.fxeb button:first-child{font-size:10.5px!important;flex:1.15}`;document.head.appendChild(s)})();
 R();
