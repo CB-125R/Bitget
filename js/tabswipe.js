@@ -2,7 +2,7 @@
    Tippen auf den Reiter oder Wischen. Ab der Hälfte (oder bei schnellem Wisch) gleitet es selbst weiter, sonst zurück.
    Die Seite springt dabei nicht nach oben. */
 (function(){
-const ORD=['Größe','Orders','Assets'],EASE='cubic-bezier(.22,.61,.36,1)';
+const ORD=['Größe','Orders','Assets'],GAP=22,EASE='cubic-bezier(.22,.61,.36,1)';
 const st=document.createElement('style');st.textContent=`#pl.tsg{position:relative;overflow:hidden}#pl .tsa,#pl .tsb{will-change:transform;backface-visibility:hidden}#pl .tsb{position:absolute;top:0;left:0;width:100%}`;document.head.appendChild(st);
 window.PLA=0;let stg=null,raf=0,tgt=0;
 const W=()=>{const e=document.getElementById('pl');return e?e.clientWidth:390};
@@ -11,8 +11,8 @@ function tabsOn(k){document.querySelectorAll('.btr>span').forEach(sp=>{const t=s
 function stage(k,dir){const p=document.getElementById('pl');if(!p)return null;const h0=p.offsetHeight;
 p.classList.add('tsg');const a=document.createElement('div');a.className='tsa';while(p.firstChild)a.appendChild(p.firstChild);const b=document.createElement('div');b.className='tsb';b.innerHTML=html(k);p.appendChild(a);p.appendChild(b);p.style.minHeight=Math.max(h0,b.offsetHeight)+'px';window.PLA=1;
 return {p,a,b,k,dir,h0,w:W()}}
-function put(s,dx,ms){const tr=ms?`transform ${ms}ms ${EASE}`:'none';s.a.style.transition=tr;s.b.style.transition=tr;s.a.style.transform=`translate3d(${dx}px,0,0)`;s.b.style.transform=`translate3d(${dx+s.dir*s.w}px,0,0)`}
-function finish(s,commit,v){cancelAnimationFrame(raf);const end=commit?-s.dir*s.w:0,rest=Math.abs(end-tgt),sp=Math.max(.6,Math.min(2.5,Math.abs(v||0)));
+function put(s,dx,ms){const tr=ms?`transform ${ms}ms ${EASE}`:'none';s.a.style.transition=tr;s.b.style.transition=tr;s.a.style.transform=`translate3d(${dx}px,0,0)`;s.b.style.transform=`translate3d(${dx+s.dir*(s.w+GAP)}px,0,0)`}
+function finish(s,commit,v){cancelAnimationFrame(raf);const end=commit?-s.dir*(s.w+GAP):0,rest=Math.abs(end-tgt),sp=Math.max(.6,Math.min(2.5,Math.abs(v||0)));
 const ms=Math.round(Math.max(170,Math.min(380,rest/sp)));put(s,end,ms);if(commit)tabsOn(s.k);
 setTimeout(()=>{window.PLA=0;stg=null;if(commit){U.plmh=Math.max(s.h0,0);U.pt=s.k}else tabsOn(U.pt);const a=document.getElementById('app'),y=a?a.scrollTop:0;R();const a2=document.getElementById('app');if(a2)a2.scrollTop=y},ms+20)}
 window.ptSw=function(k){if(k==U.pt||stg||U.ft!='Futures'&&k=='Assets'){if(k!=U.pt&&!stg){U.pt=k;R()}return}
@@ -28,9 +28,9 @@ if(mode==1){if(Math.abs(ddy)>8&&Math.abs(ddy)>Math.abs(ddx)){mode=0;return}if(Ma
 const i=ORD.indexOf(U.pt);if(i<0){mode=0;return}const dir=ddx<0?1:-1,k=ORD[i+dir];if(!k||(k=='Assets'&&U.ft!='Futures')){mode=3;return}
 stg=stage(k,dir);if(!stg){mode=0;return}mode=2;x0=t.clientX}
 if(e.cancelable)e.preventDefault();e.stopPropagation();if(mode==3)return;
-let d=t.clientX-x0;if(d*stg.dir>0)d=d*.3;tgt=Math.max(-stg.w,Math.min(stg.w,d));
+let d=t.clientX-x0;if(d*stg.dir>0)d=d*.3;tgt=Math.max(-stg.w-GAP,Math.min(stg.w+GAP,d));
 const now=performance.now();smp.push([now,t.clientX]);while(smp.length>2&&now-smp[0][0]>100)smp.shift();if(!raf)raf=requestAnimationFrame(draw)},{capture:true,passive:false});
 const end=()=>{if(mode==2&&stg){let v=0;if(smp.length>1){const a=smp[0],b=smp[smp.length-1];v=(b[1]-a[1])/Math.max(1,b[0]-a[0])}
-const prog=-tgt*stg.dir/stg.w,fl=-v*stg.dir;finish(stg,prog>.5||(fl>.45&&prog>.08),v)}mode=0};
+const prog=-tgt*stg.dir/(stg.w+GAP),fl=-v*stg.dir;finish(stg,prog>.5||(fl>.45&&prog>.08),v)}mode=0};
 addEventListener('touchend',end,{capture:true,passive:true});addEventListener('touchcancel',end,{capture:true,passive:true});
 })();
