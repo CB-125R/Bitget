@@ -144,3 +144,5 @@ select.in.lim{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 .cbr .cbt{color:#a9acb3;font-size:0!important;margin-right:-1px}.cbr .cbt svg{display:block}
 html.trd,html.trd body{--bg:#090909}html.trd body,html.trd #app,html.trd #pg{background:#090909}
 #pl>.pc:first-child,.aa+.pc,#pl .tst>div>.pc:first-child{border-top:0!important}
+html.trd #pg>.bt{position:sticky;top:var(--hfh,0px);z-index:5;background:var(--bg);margin:0 -15px;padding:18px 15px 0}
+html.trd #pl>.aa{position:sticky;top:calc(var(--hfh,0px) + var(--bth,0px));z-index:4;background:var(--bg);margin:0 -15px;padding:14px 15px 6px}

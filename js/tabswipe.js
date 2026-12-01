@@ -36,4 +36,8 @@ const now=performance.now();smp.push([now,t.clientX]);while(smp.length>2&&now-sm
 const end=()=>{if(mode==2&&stg){let v=0;if(smp.length>1){const a=smp[0],b=smp[smp.length-1];v=(b[1]-a[1])/Math.max(1,b[0]-a[0])}
 const prog=-tgt*stg.dir/(stg.w+GAP),fl=-v*stg.dir;finish(stg,prog>.5||(fl>.3&&prog>.06),v)}mode=0};
 addEventListener('touchend',end,{capture:true,passive:true});addEventListener('touchcancel',end,{capture:true,passive:true});
+/* Reiterleiste + „Aktuellen anzeigen“-Zeile bleiben beim Scrollen unter der Kopfzeile stehen */
+const rs=document.documentElement.style;let lh=-1,lb=-1;
+function stk(){const h=document.querySelector('#pg>.hfix'),b=document.querySelector('#pg>.bt'),hh=h?h.offsetHeight:0,bh=b?b.offsetHeight:0;if(hh!=lh){lh=hh;rs.setProperty('--hfh',hh+'px')}if(bh!=lb){lb=bh;rs.setProperty('--bth',bh+'px')}}
+const pgN=document.getElementById('pg');if(pgN)new MutationObserver(stk).observe(pgN,{childList:true});addEventListener('resize',stk);setInterval(stk,1000);stk();
 })();
