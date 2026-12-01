@@ -240,7 +240,8 @@ bt_=()=>{const e=$('#bt');if(e)e.innerHTML=bt()};
 ff=()=>{const lv=`<span style="color:var(--upb)">${S.levL}x</span> <span style="color:var(--dnb)">${S.levS}x</span>`;
 return `<div class="chips2"><span onclick="fxModeSheet()">${S.mode}</span><span onclick="fxLevSheet()">${lv}</span><span onclick="fxAssetSheet()">S</span></div><div class="seg">${['Öffnen','Schließen'].map(x=>`<span class="${U.oc==x?'on':''}" onclick="U.oc='${x}';R()">${x}</span>`).join('')}</div>${U.oc=='Öffnen'?fxOpenForm():fxCloseForm()}<div id="bt">${bt()}</div>`};
 /* ---------- Tabs unten ---------- */
-btabs=fu=>{const n=fu?S.pos.length:Object.keys(S.sh).length;return `<div class="bt"><div class="btr">${[['Größe',fu?`Größe(${n})`:'Bestand'],['Orders',`Orders(${fu?fxOCount():S.ord.length}) <i class="tri"></i>`],['Bots','Bots(0)'],['Kopieren','Kopieren'],['Assets','Assets']].map(([k,l])=>`<span class="${U.pt==k?'on':''}" ${['Größe','Orders','Assets'].includes(k)?`onclick="ptSw('${k}')"`:''}>${l}</span>`).join('')}</div><span class="bth" onclick="go('fo')">${mi('hist')}</span></div>${fu&&(U.pt=='Größe'||U.pt=='Orders')?`<div class="aa"><label><input type="checkbox" ${U.cur?'checked':''} onchange="U.cur=this.checked;R()">Aktuellen anzeigen</label><span class="fl" ${U.pt=='Größe'?'onclick="fxSortSheet()"':''}>${mi('flt')}</span><button class="wb" onclick="${U.pt=='Größe'?'allc()':'fxCancelAll()'}">${U.pt=='Größe'?'Alle schließen':'Alle stornieren'}</button></div>`:''}`};
+btabs=fu=>{const n=fu?S.pos.length:Object.keys(S.sh).length;return `<div class="bt"><div class="btr">${[['Größe',fu?`Größe(${n})`:'Bestand'],['Orders',`Orders(${fu?fxOCount():S.ord.length}) <i class="tri"></i>`],['Bots','Bots(0)'],['Kopieren','Kopieren'],['Assets','Assets']].map(([k,l])=>`<span class="${U.pt==k?'on':''}" ${['Größe','Orders','Assets'].includes(k)?`onclick="ptSw('${k}')"`:''}>${l}</span>`).join('')}</div><span class="bth" onclick="go('fo')">${mi('hist')}</span></div>`};
+const aaRow=()=>{const fu=U.ft=='Futures';return `${fu&&(U.pt=='Größe'||U.pt=='Orders')?`<div class="aa"><label><input type="checkbox" ${U.cur?'checked':''} onchange="U.cur=this.checked;R()">Aktuellen anzeigen</label><span class="fl" ${U.pt=='Größe'?'onclick="fxSortSheet()"':''}>${mi('flt')}</span><button class="wb" onclick="${U.pt=='Größe'?'allc()':'fxCancelAll()'}">${U.pt=='Größe'?'Alle schließen':'Alle stornieren'}</button></div>`:''}`};
 const _pl0=pl;
 pl=function(){if(U.ft!='Futures')return _pl0();S.pos.forEach(fxNorm);const cur=x=>!U.cur||x.s==U.sym;
 if(U.pt=='Größe'){const a=S.pos.filter(cur);return a.length?a.map(fxPcard).join(''):emp()}
@@ -454,4 +455,5 @@ function fxToOk(){const o=S.ord.find(x=>x.id==fxTO.id);if(!o)return cl();const t
 if(tp&&(L?tp<=e:tp>=e))return toast('Take-Profit muss '+(L?'über':'unter')+' dem Einstiegspreis liegen');if(sl&&(L?sl>=e:sl<=e))return toast('Stop-Loss muss '+(L?'unter':'über')+' dem Einstiegspreis liegen');
 if(o.f)fOrdEdit(o.id,{tp,sl},'TP/SL der Order').then(ok=>{if(ok){cl();toast('TP/SL gespeichert')}});else{o.tp=tp;o.sl=sl;save();cl();toast('Erfolgreich');R()}}
 
+const _pl2=pl;pl=function(){return aaRow()+_pl2()};
 R();
