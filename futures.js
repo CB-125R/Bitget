@@ -257,7 +257,7 @@ function fxSortPick(i){U.psort=i;document.querySelectorAll('#ov .fxso').forEach(
 function fxSortSheet(){const ck='<svg width="20" height="20" viewBox="0 0 20 20"><path d="M3.5 10.5l4.2 4.2L16.5 5.5" fill="none" stroke="#17b9d8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 sheet(`${fxGrab}<div style="position:relative;text-align:center;margin:8px 0 26px"><b class="big" style="font-size:20px">Positionssortierung</b><span onclick="cl()" style="position:absolute;right:0;top:-2px;font-size:26px;line-height:26px;color:#fff;padding:0 4px">✕</span></div>${FXSORT.map((t,i)=>`<div class="fxso ${(U.psort||0)==i?'on':''}" onclick="fxSortPick(${i})"><span>${t}</span><i>${ck}</i></div>`).join('')}`)}
 const FXBBO=['Gegenpartei 1','Gegenpartei 5','Warteschlange 1','Warteschlange 5'];
-const fxBboSel=()=>`<div class="in" onclick="fxBboSheet()" style="display:flex;align-items:center;justify-content:space-between;flex:1.5;font-weight:600;font-size:16.5px"><span>${FXBBO[U.bbot||0]}</span><i class="tri"></i></div>`;
+const fxBboSel=()=>`<div class="in" onclick="fxBboSheet()" style="display:flex;align-items:center;justify-content:space-between;flex:1.5;font-weight:500;font-size:14.5px"><span>${FXBBO[U.bbot||0]}</span><i class="tri"></i></div>`;
 const fxBbo=()=>`<div class="in" style="flex:.58;padding-left:0;padding-right:0;display:grid;place-items:center;font-weight:700;${U.bbo?'box-shadow:inset 0 0 0 1.5px #fff':''}" onclick="U.bbo=!U.bbo;R()">BBO</div>`;
 function fxBboPick(i){U.bbot=i;cl();R()}
 function fxBboSheet(){const ck='<svg width="22" height="22" viewBox="0 0 20 20"><path d="M3.5 10.5l4.2 4.2L16.5 5.5" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -406,7 +406,7 @@ return `<div class="fohd"><span onclick="go('trade')" style="font-size:24px;padd
 .fxdis{display:flex;align-items:center;height:40px;color:#5d6068;font-size:15px}.fxtip{background:#fff;color:#111;font-size:11px;border-radius:4px;padding:2px 6px;line-height:1.35;width:max-content;max-width:calc(100vw - 30px);position:absolute;left:0;bottom:calc(100% - 4px);z-index:30;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 .fxqs{font-size:13px;min-height:0;margin:-1px 0 2px;line-height:14px}.chp{background:var(--in);border-radius:8px;padding:7px 14px;font-size:13px;white-space:nowrap}
 .fxc{border:1px solid var(--ln);border-radius:12px;padding:14px;margin:12px 0}.fxc.on{border:1.5px solid #fff}.fxc b{font-size:16px}.fxc p{color:var(--mu);font-size:12.5px;line-height:1.5;margin-top:8px}
-.fxbo{display:flex;justify-content:space-between;align-items:center;height:54px;padding:0 4px;font-size:18px;font-weight:600;border-radius:8px}.fxbo.on{background:#1d1e21}
+.fxbo{display:flex;justify-content:space-between;align-items:center;height:54px;padding:0 4px;font-size:16.5px;font-weight:500;border-radius:8px}.fxbo.on{background:#1d1e21}
 .fxr{display:flex;justify-content:space-between;align-items:center;padding:15px 10px;font-size:16px;border-radius:8px}.fxr.on{background:#232428}.fxr i{font-style:normal}
 .fohd{display:flex;align-items:center;font-size:18px;margin:2px 0 14px}.fot{gap:16px;font-size:15px;padding:4px 0 10px}.fxf{display:flex;gap:16px;align-items:center;font-size:12.5px;color:var(--mu);margin:2px 0 8px;white-space:nowrap}.fxf .tri{margin-left:4px}
 .fxrow{height:32px;font-size:14px}.fxrow .mu{color:var(--mu)}.fxrow span:last-child{text-align:right}
