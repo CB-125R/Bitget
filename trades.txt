@@ -1,3 +1,4 @@
 KONTO | Futures   | 4378
 FUTURES | 2026-11-21 07:15:00 | BTC | LONG | menge=0.06 | einstieg=55663 | hebel=3x | margin=1685.7302 | sl=56034.1 | gebuehr=4.24673136
-# Wiedergabe gestartet am 01.12.26 21:49:40 – Chart und Kurse ab 21.11.26 07:16:00 
+# Wiedergabe gestartet am 01.12.26 21:49:40 – Chart und Kurse ab 21.11.26 07:16:00
+# [21.11.26 07:16:00] Konto Futures bei Start: Verfügbar 2,686.46 USDT | Eigenkapital 4,372.19 USDT
