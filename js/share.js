@@ -16,12 +16,13 @@ sheet(`${fxGrab}<div class="shcv"><canvas id="shc"></canvas></div><p id="shh" st
 requestAnimationFrame(shDraw)}
 function shRR(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 /* Vorlagen je Richtung aus dem Repository: share-bg-long.* für Long, share-bg-short.* für Short */
-const SHTS={L:null,S:null};/* Vorlagen-Laden deaktiviert: die hochgeladenen Vorlagen sind Bitget-Karten mit Logo, Empfehlungscode und QR-Code */
+/* eigene Vorlagen je Richtung: karte-long.* (Long) und karte-short.* (Short) */
+const SHTS={L:null,S:null};(function(){const ld=(sd,n)=>{const tr=['png','jpg','jpeg','PNG','JPG','JPEG'].map(e=>n+'.'+e);let i=0;const nx=()=>{if(i>=tr.length)return;const im=new Image();im.onload=()=>{SHTS[sd]=im;shDraw()};im.onerror=()=>{i++;nx()};im.src=tr[i]+'?v='+Date.now()};nx()};ld('L','karte-long');ld('S','karte-short')})();
 function shDraw(){const cv=document.getElementById('shc');if(!cv)return;const W=308,H=308,D=3;
 cv.width=W*D;cv.height=H*D;cv.style.width=W+'px';cv.style.height=H+'px';const c=cv.getContext('2d');c.scale(D,D);
 c.fillStyle='#07080a';shRR(c,0,0,W,H,14);c.fill();
 const q0=S.pos.find(x=>x.id==SHQ),SHT=q0?SHTS[fxL(q0)?'L':'S']:null;
-if(SHT){c.save();shRR(c,0,0,W,H,14);c.clip();const s=Math.max(W/SHT.width,H/SHT.height),iw=SHT.width*s,ih=SHT.height*s;c.drawImage(SHT,(W-iw)/2,(H-ih)/2,iw,ih);c.restore()}
+if(SHT){c.save();shRR(c,0,0,W,H,14);c.clip();const s=Math.max(W/SHT.width,H/SHT.height)*1.05,iw=SHT.width*s,ih=SHT.height*s;c.drawImage(SHT,(W-iw)/2,(H-ih)/2,iw,ih);c.restore()}
 c.strokeStyle='#24262b';c.lineWidth=1;shRR(c,.5,.5,W-1,H-1,14);c.stroke();
 const h=document.getElementById('shh');if(h)h.style.display=SHT?'none':'block';
 const q=S.pos.find(x=>x.id==SHQ);if(!q)return;
