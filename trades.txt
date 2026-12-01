@@ -4,3 +4,4 @@ FUTURES | 2026-11-21 07:15:00 | BTC | LONG | menge=0.06 | einstieg=55663 | hebel
 # [21.11.26 07:16:00] Konto Futures bei Start: Verfügbar 2,686.46 USDT | Eigenkapital 4,372.19 USDT
 # [21.11.26 07:16:02] Stop Loss BTC: FUTURES | 2026-11-21 07:15:00 | BTC | LONG | menge=0.06 | einstieg=55663 | hebel=3x | margin=1685.7302 | ausstieg=56034.1 | ausstiegsdatum=2026-11-21 07:16:02 | sl=56034.1 | gebuehr=6.26395896
 # [21.11.26 07:16:02] Konto Futures: Verfügbar 4,394.00 USDT | Eigenkapital 4,394.00 USDT (Start 4,372.19, Veränderung +21.81)
+# Wiedergabe beendet am 01.12.26 21:50:51 – erreichte Zeit 21.11.26 07:17:09 | Konto Futures: Start 4,372.19 → Ende 4,394.00 USDT (Eigenkapital), Veränderung +21.81 USDT | Offene Positionen am Ende: 0
