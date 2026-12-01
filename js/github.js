@@ -8,8 +8,8 @@ const ghReq=(method,body)=>{const g=GH();return fetch('https://api.github.com/re
 async function ghGet(){const r=await ghReq('GET');if(r.status==404)return{text:TEMPLATE,sha:null};if(!r.ok)throw{st:r.status};const j=await r.json();return{text:b64d(j.content||''),sha:j.sha}}
 let GHB=0;
 const LTK='pt_txt',lget=()=>{try{return localStorage.getItem(LTK)}catch(e){return null}};
-function locOp(fn){const cur=lget()!=null?lget():(FS.txt!=null?FS.txt:TEMPLATE);let nt;try{nt=fn(cur)}catch(e){toast(e.message||String(e));return false}try{localStorage.setItem(LTK,nt)}catch(e){toast('Speichern auf diesem Gerät nicht möglich');return false}FS.txt=nt;const p=parseTrades(nt);FS.p=p;FS.err=p.err;FS.n=p.fut.length+p.spot.length;applyFile(p);FS.ok=1;FS.msg='Auf diesem Gerät gespeichert';R();return true}
-async function ghOp(fn,msg){if(!GH().token)return locOp(fn);if(GHB){toast('Einen Moment …');return false}GHB=1;
+function locOp(fn){if(RPN){toast('Wiedergabe aktiv – Speichern gesperrt');return false}const cur=lget()!=null?lget():(FS.txt!=null?FS.txt:TEMPLATE);let nt;try{nt=fn(cur)}catch(e){toast(e.message||String(e));return false}try{localStorage.setItem(LTK,nt)}catch(e){toast('Speichern auf diesem Gerät nicht möglich');return false}FS.txt=nt;const p=parseTrades(nt);FS.p=p;FS.err=p.err;FS.n=p.fut.length+p.spot.length;applyFile(p);FS.ok=1;FS.msg='Auf diesem Gerät gespeichert';R();return true}
+async function ghOp(fn,msg){if(RPN){toast('Wiedergabe aktiv – Speichern gesperrt');return false}if(!GH().token)return locOp(fn);if(GHB){toast('Einen Moment …');return false}GHB=1;
 try{for(let a=0;a<2;a++){const cur=await ghGet();let nt;try{nt=fn(cur.text)}catch(e){toast(e.message||String(e));return false}
 const r=await ghReq('PUT',Object.assign({message:'PaperTrade: '+(msg||'Update'),content:b64e(nt)},cur.sha?{sha:cur.sha}:{}));
 if(r.ok){FS.txt=nt;FS.wr=nt;FS.wrT=Date.now();const p=parseTrades(nt);FS.p=p;FS.err=p.err;FS.n=p.fut.length+p.spot.length;applyFile(p);FS.ok=1;FS.msg='Gespeichert in trades.txt';return true}

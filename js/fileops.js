@@ -35,7 +35,7 @@ async function fMargin(id,nm){const q=S.pos.find(x=>x.id==id);if(!q)return false
 async function fLimDel(id){const ln=id-2e6;const ok=await ghOp(t=>{const L=t.split(/\r?\n/),c=L[ln-1]!=null?parseTrades(L[ln-1]).lim[0]:null;if(!c)throw new Error('Datei hat sich geändert – bitte synchronisieren');L.splice(ln-1,1);return L.join('\n')},'Limit-Order stornieren');if(ok)toast('Limit-Order storniert')}
 async function fLimit(side,px,q,lev,tp,sl){const o={t:Date.now(),s:U.sym,side,q,e:px,lev,tp,sl,note:''};const ok=await ghOp(t=>addL(t,[limLine(o)]),'Limit-Order');if(ok){U.qty='';U.pct=0;R();toast('Limit-Order platziert')}return ok}
 let FAB=0,FAT=0;
-function fAuto(){if(FAB||GHB||Date.now()<FAT||typeof fxLiq!='function')return;
+function fAuto(){if(RPN||FAB||GHB||Date.now()<FAT||typeof fxLiq!='function')return;
 for(const q of S.pos){if(!q.f)continue;const p=P[q.s].p,L=q.side=='L';let x=0,why='';
 if(q.tp&&(L?p>=q.tp:p<=q.tp)){x=q.tp;why='Take Profit'}else if(q.sl&&(L?p<=q.sl:p>=q.sl)){x=q.sl;why='Stop Loss'}
 else{let lq=0;try{lq=fxLiq(q)}catch(e){}if(lq>0&&(L?p<=lq:p>=lq)){x=lq;why='Liquidation'}}
