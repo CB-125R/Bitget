@@ -44,7 +44,7 @@ addEventListener('touchend',end,{capture:true,passive:false});addEventListener('
 ['click','mousedown','mouseup','pointerup'].forEach(n=>addEventListener(n,e=>{if(Date.now()<noclk){e.preventDefault();e.stopPropagation()}},true));
 
 /* Chart-Lade-Optik: 0,5 s nach dem Loslassen wird der geöffnete Chart 2 s grau mit Lade-Rad */
-const cs=document.createElement('style');cs.textContent=`#cld{position:fixed;z-index:4;background:#0f0f0f;pointer-events:none;opacity:0;transition:opacity .18s;display:none}#cld.on{opacity:1}
+const cs=document.createElement('style');cs.textContent=`#cld{position:fixed;z-index:41;background:#0f0f0f;pointer-events:none;opacity:0;transition:opacity .18s;display:none}#cld.on{opacity:1}
 #cld .w{position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px 0 0 -18px}#cld i{position:absolute;left:15.5px;top:0;width:5px;height:12px;border-radius:2.5px;background:#8d9097;transform-origin:2.5px 18px;opacity:.22;animation:cldo .8s linear infinite}
 @keyframes cldo{0%{opacity:.95}100%{opacity:.22}}`;document.head.appendChild(cs);
 const cl_=document.createElement('div');cl_.id='cld';cl_.innerHTML='<div class="w">'+[0,1,2,3,4,5,6,7].map(i=>`<i style="transform:rotate(${i*45}deg);animation-delay:${(i-8)*0.1}s"></i>`).join('')+'</div>';document.body.appendChild(cl_);
