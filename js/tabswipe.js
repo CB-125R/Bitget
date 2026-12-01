@@ -15,7 +15,7 @@ if(dir>0){tr.appendChild(a);tr.appendChild(b)}else{tr.appendChild(b);tr.appendCh
 p.style.minHeight=Math.max(h0,b.offsetHeight)+'px';window.PLA=1;
 return {p,tr,k,dir,h0,w,base:dir>0?0:-(w+GAP)}}
 function put(s,dx,ms){s.tr.style.transition=ms?`transform ${ms}ms ${EASE}`:'none';s.tr.style.transform=`translate3d(${s.base+dx}px,0,0)`}
-function finish(s,commit,v){cancelAnimationFrame(raf);const end=commit?-s.dir*(s.w+GAP):0,rest=Math.abs(end-tgt),sp=Math.max(.6,Math.min(2.5,Math.abs(v||0)));
+function finish(s,commit,v){cancelAnimationFrame(raf);raf=0;const end=commit?-s.dir*(s.w+GAP):0,rest=Math.abs(end-tgt),sp=Math.max(.6,Math.min(2.5,Math.abs(v||0)));
 const ms=Math.round(Math.max(170,Math.min(380,rest/sp)));put(s,end,ms);if(commit)tabsOn(s.k);
 setTimeout(()=>{window.PLA=0;stg=null;if(commit){U.plmh=Math.max(s.h0,0);U.pt=s.k}else tabsOn(U.pt);const a=document.getElementById('app'),y=a?a.scrollTop:0;R();const a2=document.getElementById('app');if(a2)a2.scrollTop=y},ms+20)}
 window.ptSw=function(k){if(k==U.pt||stg||U.ft!='Futures'&&k=='Assets'){if(k!=U.pt&&!stg){U.pt=k;R()}return}
