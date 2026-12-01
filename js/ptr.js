@@ -8,9 +8,16 @@ const st=document.createElement('style');st.textContent=`#pbr{position:fixed;lef
 #pbr .pg{transform-origin:35px 25px}#pbr .pa,#pbr .pb{transition:none}#pbr.mrg .pa,#pbr.mrg .pb{transition:transform .26s cubic-bezier(.3,.7,.3,1)}
 #pbr.prs .pg{animation:ptrs .62s cubic-bezier(.45,.05,.55,.95) 2}@keyframes ptrs{to{transform:rotate(360deg)}}`;document.head.appendChild(st);
 const sp=document.createElement('div');sp.id='pbr';
-sp.innerHTML='<svg width="70" height="50" viewBox="0 0 70 50" fill="none" stroke="#eceef1" stroke-width="3.4" stroke-linejoin="miter"><g class="pg"><path class="pa" d="M30.5 19.5L25 25l5.5 5.5"/><path class="pb" d="M39.5 19.5L45 25l-5.5 5.5"/></g></svg>';
+sp.innerHTML='<svg width="70" height="50" viewBox="0 0 70 50"><g class="pg"><polygon class="pa" fill="#eceef1"/><polygon class="pb" fill="#eceef1"/></g></svg>';
 document.body.appendChild(sp);const pa=sp.querySelector('.pa'),pb=sp.querySelector('.pb');
-const spread=p=>{const x=-1+14.5*p,y=3.5;pa.style.transform=`translate(${-x}px,${-y}px)`;pb.style.transform=`translate(${x}px,${y}px)`};spread(0);
+/* Pfeil (6 Punkte) ↔ Viereck: m=0 Pfeil, m=1 Viereck */
+const CH=[[30.5,17.4],[32.9,19.8],[27.7,25],[32.9,30.2],[30.5,32.6],[22.9,25]],cx=29.6,h=3.3,
+QD=[[cx-h,25-h],[cx+h,25-h],[cx+h,25],[cx+h,25+h],[cx-h,25+h],[cx-h,25]];
+const setM=m=>{const L=CH.map((p,i)=>[p[0]+(QD[i][0]-p[0])*m,p[1]+(QD[i][1]-p[1])*m]);
+pa.setAttribute('points',L.map(p=>p[0].toFixed(2)+','+p[1].toFixed(2)).join(' '));pb.setAttribute('points',L.map(p=>(70-p[0]).toFixed(2)+','+(50-p[1]).toFixed(2)).join(' '))};setM(0);
+let raf=0;const morph=dur=>{cancelAnimationFrame(raf);const t0=performance.now(),e=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+const f=now=>{const t=now-t0,m=t<260?e(t/260):t>dur-320?e(Math.max(0,(dur-t)/320)):1;setM(m);if(t<dur)raf=requestAnimationFrame(f);else setM(0)};raf=requestAnimationFrame(f)};
+const spread=p=>{const x=.5+13*p,y=3.5;pa.style.transform=`translate(${-x}px,${-y}px)`;pb.style.transform=`translate(${x}px,${y}px)`};spread(0);
 const app=document.getElementById('app'),pgEl=()=>document.getElementById('pg');
 let y0=0,x0=0,arm=0,act=0,d=0,busy=0,mv=[],top0=0,snap=0,noclk=0;
 const rub=x=>78*(1-Math.exp(-x/150));
@@ -22,7 +29,7 @@ const s=v>=TH;if(s&&!snap){snap=1;try{hap()}catch(e){}}else if(!s)snap=0;spread(
 function clear(){mv.forEach(el=>{el.style.transition='';el.style.transform=''});mv=[]}
 function back(){busy=0;setD(0,1);setTimeout(()=>{if(!act&&!busy&&d==0)clear()},380)}
 function refresh(){busy=1;sp.style.opacity='1';sp.classList.add('mrg');spread(0);setD(56,1);
-setTimeout(()=>{sp.classList.add('prs');setTimeout(()=>{sp.classList.remove('prs','mrg');sp.style.transition='opacity .5s ease, transform .5s ease';sp.style.opacity='0';sp.style.transform='scale(.82)';setTimeout(()=>{busy=0;setD(0,2);setTimeout(()=>{if(!act&&!busy&&d==0){clear();sp.style.transform=''}},560)},180)},1250)},200)}
+setTimeout(()=>{sp.classList.add('prs');morph(1240);setTimeout(()=>{sp.classList.remove('prs','mrg');sp.style.transition='opacity .5s ease, transform .5s ease';sp.style.opacity='0';sp.style.transform='scale(.82)';setTimeout(()=>{busy=0;setD(0,2);setTimeout(()=>{if(!act&&!busy&&d==0){clear();sp.style.transform=''}},560)},180)},1250)},200)}
 const keep=()=>{if((act||busy)&&d>0)setD(d,0)};
 new MutationObserver(keep).observe(document.body,{childList:true});const pgo=pgEl();if(pgo)new MutationObserver(keep).observe(pgo,{childList:true});
 const inApp=t=>t&&t.closest&&t.closest('#app');
