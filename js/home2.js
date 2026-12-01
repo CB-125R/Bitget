@@ -121,7 +121,7 @@ const st=document.createElement('style');st.textContent=`
 .hrx{display:flex;justify-content:space-between;color:var(--mu);margin-top:16px;font-size:14.5px}.hrx span{display:flex;align-items:center;gap:8px}.hph4{font-size:16px;font-weight:700;line-height:1.35;margin:12px 0 0}.hpb{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.hpg{color:#a6a8ad}.hct2{color:#4fb4d6}.hor{color:var(--mu);font-size:14px;margin:2px 0 12px}.hbu{color:#4fb4d6;font-weight:600;margin-left:6px}.hph i{border-radius:11px!important;color:#fff}
 .hemp{color:var(--mu);font-size:14px;line-height:1.5;text-align:center;padding:30px 10px}
 .hfab{position:fixed;right:16px;bottom:calc(var(--nb,8px) + var(--nh,62px) + 16px);width:48px;height:48px;border-radius:14px;background:#fff;display:none;align-items:center;justify-content:center;z-index:7;box-shadow:0 4px 14px rgba(0,0,0,.4)}
-html.hom.hcc .hfab{display:flex}#hmas{position:fixed;right:10px;bottom:calc(var(--nb,8px) + var(--nh,62px) + 10px);width:128px;height:auto;z-index:7;display:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}html.hom #hmas{display:block}`;document.head.appendChild(st);
+html.hom.hcc .hfab{display:flex}#hmas{position:fixed;right:14px;bottom:calc(var(--nb,8px) + var(--nh,62px) + 92px);width:64px;height:auto;z-index:7;display:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}html.hom #hmas{display:block}`;document.head.appendChild(st);
 
 /* eigenes Maskottchen: maskottchen.png aus dem Repository, rechts über der Taskleiste (nur Startseite) */
 (function(){const im=new Image();im.onload=()=>{const d=document.createElement('img');d.id='hmas';d.src=im.src;d.alt='';d.onclick=()=>go('trade','BTC');document.body.appendChild(d)};im.src='maskottchen.png?v='+Date.now()})();
