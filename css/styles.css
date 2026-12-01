@@ -142,3 +142,4 @@ select.in.lim{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 .dts{display:inline-flex;padding:8px 2px 8px 8px;margin:-8px -2px -8px -8px}
 .aa .fl{padding:8px 10px;margin:-8px -10px}
 .cbr .cbt{color:#a9acb3;font-size:0!important;margin-right:-1px}.cbr .cbt svg{display:block}
+html.trd,html.trd body{--bg:#090909}html.trd body,html.trd #app,html.trd #pg{background:#090909}
