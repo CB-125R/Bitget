@@ -4,3 +4,4 @@ FUTURES | 2026-12-01 15:29:24 | BTC | SHORT | menge=0.1064 | einstieg=60500 | he
 FUTURES | 2026-12-01 16:08:11 | BTC | SHORT | menge=0.1243 | einstieg=60851 | hebel=10x | ausstieg=60872.96 | ausstiegsdatum=2026-12-01 16:08:42 | gebuehr=9.07817294 | notiz=live
 FUTURES | 2026-12-01 19:27:25 | BTC | SHORT | menge=0.106 | einstieg=60515.63 | hebel=10x | ausstieg=60496.32 | ausstiegsdatum=2026-12-01 19:28:00 | gebuehr=7.69636002 | notiz=live
 FUTURES | 2026-12-01 19:41:00 | BTC | SHORT | menge=0.1455 | einstieg=60710.98 | hebel=10x | gebuehr=5.30006855 | notiz=live
+LIMIT | 2026-12-01 19:58:21 | BTC | SHORT | menge=0.1134 | preis=60843 | hebel=10x
