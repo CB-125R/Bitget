@@ -10,7 +10,7 @@ const st=document.createElement('style');st.textContent=`#pbr{position:fixed;lef
 const sp=document.createElement('div');sp.id='pbr';
 sp.innerHTML='<svg width="70" height="50" viewBox="0 0 70 50" fill="none" stroke="#eceef1" stroke-width="3.4" stroke-linejoin="miter"><g class="pg"><path class="pa" d="M30.5 19.5L25 25l5.5 5.5"/><path class="pb" d="M39.5 19.5L45 25l-5.5 5.5"/></g></svg>';
 document.body.appendChild(sp);const pa=sp.querySelector('.pa'),pb=sp.querySelector('.pb');
-const spread=p=>{const x=2+12*p,y=3.5;pa.style.transform=`translate(${-x}px,${-y}px)`;pb.style.transform=`translate(${x}px,${y}px)`};spread(0);
+const spread=p=>{const x=-2.5+16*p,y=3.5;pa.style.transform=`translate(${-x}px,${-y}px)`;pb.style.transform=`translate(${x}px,${y}px)`};spread(0);
 const app=document.getElementById('app'),pgEl=()=>document.getElementById('pg');
 let y0=0,x0=0,arm=0,act=0,d=0,busy=0,mv=[],top0=0,snap=0,noclk=0;
 const rub=x=>78*(1-Math.exp(-x/150));
