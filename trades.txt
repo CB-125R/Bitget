@@ -1,2 +1,2 @@
 KONTO | Futures   | 4378
-FUTURES | 2026-11-21 07:15:00 | BTC | LONG | menge=0.06 | einstieg=55663 | hebel=3x | margin=1685.7302 | sl=56034.1 | gebuehr=6.26395896
+FUTURES | 2026-11-21 07:15:00 | BTC | LONG | menge=0.06 | einstieg=55663 | hebel=3x | margin=1685.7302 | gebuehr=6.26395896
