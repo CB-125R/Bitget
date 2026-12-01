@@ -28,7 +28,7 @@ if(!busy&&anim!=2){if(!anim)sp.style.transform='';sp.style.opacity=String(Math.m
 const s=v>=TH;if(s&&!snap){snap=1;try{hap()}catch(e){}}else if(!s)snap=0;spread(Math.min(1,Math.max(0,(v-30)/44)))}}
 function clear(){mv.forEach(el=>{el.style.transition='';el.style.transform=''});mv=[]}
 function back(){busy=0;setD(0,1);setTimeout(()=>{if(!act&&!busy&&d==0)clear()},380)}
-function refresh(){busy=1;sp.style.opacity='1';sp.classList.add('mrg');spread(0);setD(56,1);
+function refresh(){setTimeout(()=>{try{chartLoad()}catch(e){}},500);busy=1;sp.style.opacity='1';sp.classList.add('mrg');spread(0);setD(56,1);
 setTimeout(()=>{sp.classList.add('prs');morph(1240);setTimeout(()=>{sp.classList.remove('prs','mrg');sp.style.transition='opacity .5s ease, transform .5s ease';sp.style.opacity='0';sp.style.transform='scale(.82)';setTimeout(()=>{busy=0;setD(0,2);setTimeout(()=>{if(!act&&!busy&&d==0){clear();sp.style.transform=''}},560)},180)},1250)},200)}
 const keep=()=>{if((act||busy)&&d>0)setD(d,0)};
 new MutationObserver(keep).observe(document.body,{childList:true});const pgo=pgEl();if(pgo)new MutationObserver(keep).observe(pgo,{childList:true});
@@ -42,4 +42,14 @@ if(e.cancelable)e.preventDefault();e.stopPropagation();setD(rub(Math.max(0,t.cli
 const end=e=>{if(!act){arm=0;return}if(e.cancelable)e.preventDefault();e.stopPropagation();act=0;arm=0;noclk=Date.now()+450;if(d>=TH)refresh();else back()};
 addEventListener('touchend',end,{capture:true,passive:false});addEventListener('touchcancel',end,{capture:true,passive:false});
 ['click','mousedown','mouseup','pointerup'].forEach(n=>addEventListener(n,e=>{if(Date.now()<noclk){e.preventDefault();e.stopPropagation()}},true));
+
+/* Chart-Lade-Optik: 0,5 s nach dem Loslassen wird der geöffnete Chart 2 s grau mit Lade-Rad */
+const cs=document.createElement('style');cs.textContent=`#cld{position:fixed;z-index:4;background:#0f0f0f;pointer-events:none;opacity:0;transition:opacity .18s;display:none}#cld.on{opacity:1}
+#cld .w{position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px 0 0 -18px}#cld i{position:absolute;left:15.5px;top:0;width:5px;height:12px;border-radius:2.5px;background:#8d9097;transform-origin:2.5px 18px;opacity:.22;animation:cldo .8s linear infinite}
+@keyframes cldo{0%{opacity:.95}100%{opacity:.22}}`;document.head.appendChild(cs);
+const cl_=document.createElement('div');cl_.id='cld';cl_.innerHTML='<div class="w">'+[0,1,2,3,4,5,6,7].map(i=>`<i style="transform:rotate(${i*45}deg);animation-delay:${(i-8)*0.1}s"></i>`).join('')+'</div>';document.body.appendChild(cl_);
+let craf=0,cend=0;
+function chartLoad(){const c=document.getElementById('cpc');if(!c)return;cend=performance.now()+2000;cl_.style.display='block';requestAnimationFrame(()=>cl_.classList.add('on'));cancelAnimationFrame(craf);
+const f=now=>{const e=document.getElementById('cpc');if(!e||now>cend){cl_.classList.remove('on');setTimeout(()=>{if(performance.now()>cend)cl_.style.display='none'},200);return}
+const r=e.getBoundingClientRect();Object.assign(cl_.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});craf=requestAnimationFrame(f)};craf=requestAnimationFrame(f)}
 })();
