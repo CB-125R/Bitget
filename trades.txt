@@ -1,3 +1,4 @@
 KONTO | Futures   | 1000
 FUTURES | 2026-11-21 07:17:00 | BTC | LONG | menge=0.06 | einstieg=55445 | hebel=3x | margin=1113.26 | sl=56219.6 | gebuehr=8.43644052
-# Wiedergabe gestartet am 02.12.26 21:17:42 – Chart und Kurse ab 22.11.26 21:17:00 
+# Wiedergabe gestartet am 02.12.26 21:17:42 – Chart und Kurse ab 22.11.26 21:17:00
+# [22.11.26 21:17:00] Konto Futures bei Start: Verfügbar 189.99 USDT | Eigenkapital 1,303.25 USDT
