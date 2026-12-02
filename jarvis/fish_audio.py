@@ -30,7 +30,7 @@ def erzeuge_audio(text: str, dateiname: str = "ansage.mp3"):
         headers={
             "Authorization": f"Bearer {schluessel}",
             "Content-Type": "application/json",
-            "model": konfig.wert("FISH_MODEL", pflicht=False, standard="s1"),
+            "model": konfig.wert("FISH_MODEL", pflicht=False, standard="s2.1-pro-free"),
         },
     )
     try:

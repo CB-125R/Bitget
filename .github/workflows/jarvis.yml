@@ -29,6 +29,8 @@ jobs:
         working-directory: jarvis
         env:
           FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
+          # kostenloses Fish-Modell; mit API-Guthaben z. B. als Repo-Variable FISH_MODEL=s1 setzen
+          FISH_MODEL: ${{ vars.FISH_MODEL || 's2.1-pro-free' }}
           TWILIO_ACCOUNT_SID: ${{ secrets.TWILIO_ACCOUNT_SID }}
           TWILIO_API_KEY: ${{ secrets.TWILIO_API_KEY }}
           TWILIO_SECRET: ${{ secrets.TWILIO_SECRET }}
