@@ -33,7 +33,7 @@ ${F?`<div class="ln" style="margin:12px 0 4px;align-items:flex-start;gap:12px"><
 <textarea id="gout" class="lf2" readonly style="height:96px;padding:10px 13px;font:12px/1.5 ui-monospace,Menlo,monospace">${esc(gline())}</textarea><div style="display:flex;gap:10px"><button class="b bu" style="flex:1;margin:0" onclick="gup();copyTxt($('#gout').value)">Zeile kopieren</button><button class="b" style="flex:1;margin:0;background:var(--l2)" onclick="gins()">In trades.txt einfügen</button></div></div>
 <details class="lc"><summary>Inhalt der Datei (${FS.txt?FS.txt.split(/\r?\n/).length:0} Zeilen)</summary><pre class="fp">${esc(FS.txt||'')}</pre></details>`};
 const _pos=PG.pos;PG.sync=syncPage;PG.pos=()=>S.fmode?syncPage():_pos();
-const _tr0=PG.trade,_tr=()=>{const t=ttrow(),h=_tr0();if(!h.startsWith(t))return h;const r=h.slice(t.length),i=r.indexOf('<div class="two">');return i<0?h:t+'<div class="hfix">'+r.slice(0,i)+'</div>'+r.slice(i)};PG.trade=()=>{if(NS.bad)return ttrow()+skel();const h=_tr();return Date.now()-(U.fadeT||0)<400?'<div class="fade">'+h+'</div>':h};
+const _tr0=PG.trade,_tr=()=>{const t=ttrow(),h=_tr0();if(!h.startsWith(t))return h;const r=h.slice(t.length),i=r.indexOf('<div class="two">');return i<0?h:t+'<div class="hfix">'+r.slice(0,i)+'</div>'+r.slice(i)};PG.trade=()=>{const h=_tr();return Date.now()-(U.fadeT||0)<400?'<div class="fade">'+h+'</div>':h};
 
 const APPV=()=>{const e=document.querySelector('script[src*="js/state.js"]'),m=e&&e.getAttribute('src').match(/v=(\d+)/);return m?m[1]:'?'};
 async function appUpdate(){const b=$('#appb'),v=$('#appv');if(b)b.textContent='Prüfe …';let nv=null;try{const r=await fetch('index.html?r='+Date.now(),{cache:'reload'}),t=await r.text(),m=t.match(/js\/state\.js\?v=(\d+)/);nv=m?m[1]:null}catch(e){}
