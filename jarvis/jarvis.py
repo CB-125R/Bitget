@@ -19,14 +19,15 @@ import fish_audio
 import konfig
 
 
-def push_audio(datei) -> None:
+def push_audio(*dateien) -> None:
+    """Lädt die aktuelle Ansage und die Archiv-Kopie ins GitHub-Repo hoch."""
     repo = konfig.ORDNER.parent
-    subprocess.run(["git", "add", str(datei)], cwd=repo, check=True)
+    subprocess.run(["git", "add", *map(str, dateien)], cwd=repo, check=True)
     hat_aenderung = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=repo).returncode != 0
     if hat_aenderung:
         subprocess.run(["git", "commit", "-m", "Jarvis: neue Ansage"], cwd=repo, check=True)
     # falls die Trading-Seite inzwischen trades.txt geändert hat
-    subprocess.run(["git", "pull", "--rebase"], cwd=repo, check=True)
+    subprocess.run(["git", "pull", "--rebase", "--autostash"], cwd=repo, check=True)
     subprocess.run(["git", "push"], cwd=repo, check=True)
 
 
@@ -56,8 +57,8 @@ def main():
         anruf.anrufen(anruf.audio_url(), test=True)
         return
 
-    datei = fish_audio.erzeuge_audio(text)
-    push_audio(datei)
+    datei, archiv = fish_audio.erzeuge_audio(text)
+    push_audio(datei, archiv)
     url = anruf.audio_url()
     if warte_bis_online(url, datei.stat().st_size):
         anruf.anrufen(url)

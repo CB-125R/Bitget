@@ -45,7 +45,7 @@ def erzeuge_audio(text: str, dateiname: str = "ansage.mp3"):
     archiv = konfig.AUDIO_ORDNER / f"ansage_{datetime.now():%Y-%m-%d_%H-%M-%S}.mp3"
     shutil.copyfile(ziel, archiv)
     print(f"Audio gespeichert: {ziel} ({len(audio)} Bytes), Archiv: {archiv.name}")
-    return ziel
+    return ziel, archiv
 
 
 def main():

@@ -3,7 +3,7 @@
 | Was | Wo |
 |---|---|
 | Text, den Jarvis sagt | `ansage.txt` |
-| Erzeugte Fish-Audio-Ansagen | `audios/` (`ansage.mp3` = aktuelle, dazu Archiv mit Zeitstempel) |
+| Erzeugte Fish-Audio-Ansagen (alle als MP3 im Repo) | `audios/` (`ansage.mp3` = aktuelle, dazu jede Ansage mit Zeitstempel) |
 | Bilder (z. B. Trading-Guru, Klick-Vorlagen) | `bilder/` |
 | Ansage erzeugen | `fish_audio.py` |
 | Anruf über Twilio | `anruf.py` |
