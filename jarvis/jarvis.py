@@ -1,0 +1,66 @@
+"""Alles in einem: Ansage erzeugen, online stellen, anrufen.
+
+1. liest ansage.txt und erzeugt audios/ansage.mp3 mit Fish Audio
+2. committed und pusht die MP3 (GitHub Pages stellt sie online)
+3. wartet, bis die neue MP3 im Internet erreichbar ist
+4. ruft per Twilio an und spielt sie ab
+
+Aufruf:  python jarvis.py           -> kompletter Ablauf
+         python jarvis.py --test    -> nichts senden, nur anzeigen
+"""
+import argparse
+import subprocess
+import time
+import urllib.error
+import urllib.request
+
+import anruf
+import fish_audio
+import konfig
+
+
+def push_audio(datei) -> None:
+    repo = konfig.ORDNER.parent
+    subprocess.run(["git", "add", str(datei)], cwd=repo, check=True)
+    hat_aenderung = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=repo).returncode != 0
+    if hat_aenderung:
+        subprocess.run(["git", "commit", "-m", "Jarvis: neue Ansage"], cwd=repo, check=True)
+    subprocess.run(["git", "push"], cwd=repo, check=True)
+
+
+def warte_bis_online(url: str, groesse: int, max_sekunden: int = 300) -> bool:
+    ende = time.time() + max_sekunden
+    while time.time() < ende:
+        try:
+            anfrage = urllib.request.Request(url, method="HEAD")
+            with urllib.request.urlopen(anfrage, context=konfig.ssl_kontext(), timeout=15) as a:
+                if int(a.headers.get("Content-Length", -1)) == groesse:
+                    return True
+        except (urllib.error.URLError, ValueError):
+            pass
+        print("Warte, bis die Ansage online ist ...")
+        time.sleep(10)
+    return False
+
+
+def main():
+    p = argparse.ArgumentParser(description="Jarvis: Ansage erzeugen und anrufen")
+    p.add_argument("--test", action="store_true", help="nichts senden, nur anzeigen")
+    args = p.parse_args()
+
+    text = konfig.lies_ansage()
+    if args.test:
+        print("Ansage:\n" + text)
+        anruf.anrufen(anruf.audio_url(), test=True)
+        return
+
+    datei = fish_audio.erzeuge_audio(text)
+    push_audio(datei)
+    url = anruf.audio_url()
+    if not warte_bis_online(url, datei.stat().st_size):
+        raise SystemExit("Die Ansage ist nach 5 Minuten noch nicht online. Ist GitHub Pages aktiv?")
+    anruf.anrufen(url)
+
+
+if __name__ == "__main__":
+    main()
