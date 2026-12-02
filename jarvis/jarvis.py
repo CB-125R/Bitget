@@ -25,6 +25,8 @@ def push_audio(datei) -> None:
     hat_aenderung = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=repo).returncode != 0
     if hat_aenderung:
         subprocess.run(["git", "commit", "-m", "Jarvis: neue Ansage"], cwd=repo, check=True)
+    # falls die Trading-Seite inzwischen trades.txt geändert hat
+    subprocess.run(["git", "pull", "--rebase"], cwd=repo, check=True)
     subprocess.run(["git", "push"], cwd=repo, check=True)
 
 
@@ -57,9 +59,11 @@ def main():
     datei = fish_audio.erzeuge_audio(text)
     push_audio(datei)
     url = anruf.audio_url()
-    if not warte_bis_online(url, datei.stat().st_size):
-        raise SystemExit("Die Ansage ist nach 5 Minuten noch nicht online. Ist GitHub Pages aktiv?")
-    anruf.anrufen(url)
+    if warte_bis_online(url, datei.stat().st_size):
+        anruf.anrufen(url)
+    else:
+        print("Ansage nach 5 Minuten nicht online, rufe mit Ersatzstimme an.")
+        anruf.anrufen(twiml_inhalt=anruf.twiml_sprechen(text))
 
 
 if __name__ == "__main__":

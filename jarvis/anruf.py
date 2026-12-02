@@ -28,17 +28,25 @@ def twiml(url: str) -> str:
     return f"<Response><Play>{escape(url)}</Play></Response>"
 
 
-def anrufen(url: str, test: bool = False) -> dict:
+def twiml_sprechen(text: str) -> str:
+    """Notlösung mit Twilio-Computerstimme, falls die MP3 nicht online ist."""
+    return f'<Response><Say language="de-DE">{escape(text)}</Say></Response>'
+
+
+
+def anrufen(url: str = "", test: bool = False, twiml_inhalt: str = "") -> dict:
     sid = konfig.wert("TWILIO_ACCOUNT_SID")
     von = konfig.wert("TWILIO_FROM")
     an = konfig.wert("TWILIO_TO")
     api_key = konfig.wert("TWILIO_API_KEY", pflicht=False)
-    if api_key:
-        benutzer, passwort = api_key, konfig.wert("TWILIO_API_SECRET")
-    else:
-        benutzer, passwort = sid, konfig.wert("TWILIO_AUTH_TOKEN")
+    geheim = (konfig.wert("TWILIO_SECRET", pflicht=False)
+              or konfig.wert("TWILIO_API_SECRET", pflicht=False)
+              or konfig.wert("TWILIO_AUTH_TOKEN", pflicht=False))
+    if not geheim:
+        raise SystemExit("Fehlt: TWILIO_SECRET (API-Secret oder Auth Token).")
+    benutzer, passwort = (api_key, geheim) if api_key else (sid, geheim)
 
-    felder = {"To": an, "From": von, "Twiml": twiml(url)}
+    felder = {"To": an, "From": von, "Twiml": twiml_inhalt or twiml(url)}
     if test:
         print("Würde an Twilio senden:", json.dumps(felder, indent=2, ensure_ascii=False))
         return {}

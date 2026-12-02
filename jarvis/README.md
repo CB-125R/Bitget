@@ -9,15 +9,25 @@
 | Anruf über Twilio | `anruf.py` |
 | Alles in einem Schritt | `jarvis.py` |
 
-## Einrichten (einmalig)
+## Einrichten über die Trading-Seite (empfohlen)
+
+1. GitHub-Schlüssel erweitern: Er braucht neben „Contents: Read and write“
+   auch „Secrets: Read and write“ und „Actions: Read and write“.
+2. In der Trading-Seite unter Sync den Kasten **Jarvis-Anruf** ausfüllen und
+   **In GitHub-Secrets speichern** drücken. Die Schlüssel werden verschlüsselt
+   als GitHub-Secrets abgelegt und bleiben nicht auf dem Gerät.
+3. **Testanruf starten** drücken. Der Anruf läuft als GitHub Action
+   (`.github/workflows/jarvis.yml`) in der Cloud, dein Gerät kann aus sein.
+
+**Schlüssel nie in den Chat, in `ansage.txt` oder in den Code schreiben.**
+
+## Auf dem eigenen PC (optional)
 
 1. Python 3 installieren. Weitere Pakete sind nicht nötig.
 2. `.env.example` zu `.env` kopieren und deine Schlüssel eintragen.
    Die `.env` bleibt nur auf deinem Rechner und wird nie hochgeladen.
-   **Schlüssel nie in den Chat oder in andere Dateien schreiben.**
 3. GitHub Pages muss für das Repo aktiv sein, denn Twilio holt die MP3 von dort.
-
-## Benutzen
+   Ist die MP3 nach 5 Minuten nicht online, kommt der Anruf mit Twilio-Ersatzstimme.
 
 ```bash
 cd jarvis
