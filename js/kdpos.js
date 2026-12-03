@@ -1,12 +1,12 @@
 /* Großer Chart: offene Position mit TP/SL-Kästchen, Linien ziehen, danach TP- bzw. SL-Menü */
 window.KDG=null;window.KDT=null;
-function kdPosSvg(q,o){const{pw,cy,fp,L,un,roi,c,yy}=o,k=fxK(q.s),qs=String(+q.q.toFixed(4)),cw=t=>t.length*5.6+12,H=17;let s='',x=4;
+function kdPosSvg(q,o){const{pw,cy,fp,L,un,roi,c,yy,yr,top,bot}=o,inV=v=>{const t=yr(v);return t>=top+2&&t<=bot-2},k=fxK(q.s),qs=String(+q.q.toFixed(4)),cw=t=>t.length*5.6+12,H=17;let s='',x=4;
 const box=(t,fill,col,w)=>{const r=`<rect x="${x}" y="${yy-H/2}" width="${w}" height="${H}" rx="4" fill="${fill}" stroke="${col}" stroke-width=".9"/><text x="${x+w/2}" y="${yy+3.8}" fill="${fill==col?'#fff':col}" font-size="10.5" text-anchor="middle">${t}</text>`;const b={x1:x,x2:x+w};x+=w+3;return [r,b]};
 const t1=(L?'Long':'Short')+(roi>=0?'+':'')+roi.toFixed(2)+'%';let r=box(t1,c,c,cw(t1));s+=r[0];KDH.push({id:q.id,k:'pos',x1:r[1].x1,x2:r[1].x2,y:yy});
 r=box(qs,'#0b0c0e',c,cw(qs));s+=r[0];KDH.push({id:q.id,k:'pos',x1:r[1].x1,x2:r[1].x2,y:yy});
 const drag=KDG&&KDG.id==q.id?KDG:null;
 ['tp','sl'].forEach(kd=>{if(q[kd]||(drag&&drag.k==kd))return;const t=kd.toUpperCase();r=box(t,'#0b0c0e',c,24);s+=r[0];KDH.push({id:q.id,k:kd,x1:r[1].x1,x2:r[1].x2,y:yy})});
-const xe=x;s=`<line x1="${xe}" x2="${pw-66}" y1="${yy}" y2="${yy}" stroke="${c}" stroke-width="1" stroke-dasharray="3 3"/>`+s+`<rect x="${pw-58}" y="${yy-8}" width="56" height="16" rx="4" fill="#0b0c0e" stroke="${c}" stroke-width=".9"/><text x="${pw-30}" y="${yy+3.6}" fill="${c}" font-size="10" text-anchor="middle">${fp(q.e)}</text>`;RTY.push(yy);
+const xe=x;if(!inV(q.e)){s='';KDH=KDH.filter(h=>h.id!=q.id)}else s=`<line x1="${xe}" x2="${pw-66}" y1="${yy}" y2="${yy}" stroke="${c}" stroke-width="1" stroke-dasharray="3 3"/>`+s+`<rect x="${pw-58}" y="${yy-8}" width="56" height="16" rx="4" fill="#0b0c0e" stroke="${c}" stroke-width=".9"/><text x="${pw-30}" y="${yy+3.6}" fill="${c}" font-size="10" text-anchor="middle">${fp(q.e)}</text>`;RTY.push(yy);
 const cx=pw*.77;
 const line=(kd,px,act)=>{const tp=kd=='tp',col=tp?'#4fb4d6':'#ea4579',y2=cy(px),lab=`${tp?'TP':'SL'} ${L?'Long':'Short'} schließen`,w1=lab.length*5.4+14,w2=qs.length*5.6+10;RTY.push(y2);
 let h=`<line x1="${w1+w2+8}" x2="${pw-60}" y1="${y2}" y2="${y2}" stroke="${col}" stroke-width="${act?1:.7}" ${act?'':'stroke-dasharray="4 3"'}/><rect x="4" y="${y2-8.5}" width="${w1+w2}" height="17" rx="4" fill="#0b0c0e" stroke="${col}" stroke-width=".9"/><text x="11" y="${y2+3.8}" fill="${col}" font-size="10.5">${lab}</text><text x="${w1+6}" y="${y2+3.8}" fill="${col}" font-size="10.5">${qs}</text><rect x="${pw-58}" y="${y2-8}" width="56" height="16" rx="4" fill="#0b0c0e" stroke="${col}" stroke-width=".9"/><text x="${pw-30}" y="${y2+3.6}" fill="${col}" font-size="10" text-anchor="middle">${fp(px)}</text>`;
@@ -14,8 +14,8 @@ KDH.push({id:q.id,k:kd,x1:4,x2:w1+w2+6,y:y2,ln:1},{id:q.id,k:kd,x1:pw-60,x2:pw,y
 if(act){h+=`<line x1="${cx}" x2="${cx}" y1="${Math.min(yy,y2)}" y2="${Math.max(yy,y2)}" stroke="${col}" stroke-width="1"/><circle cx="${cx}" cy="${y2}" r="3.2" fill="${col}"/><circle cx="${cx}" cy="${yy}" r="3" fill="#0b0c0e" stroke="${col}"/>`;
 const pn=(L?px-q.e:q.e-px)*q.q,ro=pn/fxIM(q)*100;h+=tip(y2,`Geschätzter Gewinn`,`${pn>=0?'+':''}${f(pn,4)}USDT(${ro>=0?'+':''}${f(ro)}%)`,pn>=0,`${tp?'TP':'SL'}-Menge`,qs+q.s)}
 return h};
-['tp','sl'].forEach(kd=>{const act=drag&&drag.k==kd;if(act)s+=line(kd,drag.px,1);else if(q[kd])s+=line(kd,q[kd],0)});
-if(KDT==q.id&&!drag)s+=tip(yy,'Aktueller Gewinn',`${un>=0?'+':''}${f(un,4)}USDT(${roi>=0?'+':''}${f(roi)}%)`,un>=0,'Betrag',qs+q.s);
+['tp','sl'].forEach(kd=>{const act=drag&&drag.k==kd;if(act)s+=line(kd,drag.px,1);else if(q[kd]&&inV(q[kd]))s+=line(kd,q[kd],0)});
+if(KDT==q.id&&!drag&&inV(q.e))s+=tip(yy,'Aktueller Gewinn',`${un>=0?'+':''}${f(un,4)}USDT(${roi>=0?'+':''}${f(roi)}%)`,un>=0,'Betrag',qs+q.s);
 return s}
 function tip(y,l1,v1,up,l2,v2){const w=Math.min(innerWidth-20,(l1.length+v1.length)*7.4+28),dn=y-62<30,yt=dn?y+18:y-62;return `<g><rect x="4" y="${yt}" width="${w}" height="44" rx="8" fill="#f1f2f4"/><path d="${dn?`M22 ${yt}l7 -7 7 7z`:`M22 ${yt+44}l7 7 7-7z`}" fill="#f1f2f4"/><text x="14" y="${yt+18}" font-size="12.5" fill="#222">${l1}  <tspan fill="${up?'#17a3c9':'#e8336f'}">${v1}</tspan></text><text x="14" y="${yt+36}" font-size="12.5" fill="#222">${l2}  <tspan fill="#222">${v2}</tspan></text></g>`}
 /* Gesten */
