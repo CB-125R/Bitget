@@ -1,0 +1,46 @@
+/* Großer Chart: offene Position mit TP/SL-Kästchen, Linien ziehen, danach TP- bzw. SL-Menü */
+window.KDG=null;window.KDT=null;
+function kdPosSvg(q,o){const{pw,cy,fp,L,un,roi,c,yy}=o,k=fxK(q.s),qs=String(+q.q.toFixed(4)),cw=t=>t.length*6.6+16,H=22;let s='',x=4;
+const box=(t,fill,col,w)=>{const r=`<rect x="${x}" y="${yy-H/2}" width="${w}" height="${H}" rx="5" fill="${fill}" stroke="${col}"/><text x="${x+w/2}" y="${yy+4.5}" fill="${fill==col?'#fff':col}" font-size="12" text-anchor="middle">${t}</text>`;const b={x1:x,x2:x+w};x+=w+4;return [r,b]};
+const t1=(L?'Long':'Short')+(roi>=0?'+':'')+roi.toFixed(2)+'%';let r=box(t1,c,c,cw(t1));s+=r[0];KDH.push({id:q.id,k:'pos',x1:r[1].x1,x2:r[1].x2,y:yy});
+r=box(qs,'#0b0c0e',c,cw(qs));s+=r[0];KDH.push({id:q.id,k:'pos',x1:r[1].x1,x2:r[1].x2,y:yy});
+const drag=KDG&&KDG.id==q.id?KDG:null;
+['tp','sl'].forEach(kd=>{if(q[kd]||(drag&&drag.k==kd))return;const t=kd.toUpperCase();r=box(t,'#0b0c0e',c,32);s+=r[0];KDH.push({id:q.id,k:kd,x1:r[1].x1,x2:r[1].x2,y:yy})});
+const xe=x;s=`<line x1="${xe}" x2="${pw-66}" y1="${yy}" y2="${yy}" stroke="${c}" stroke-width="1" stroke-dasharray="3 3"/>`+s+`<rect x="${pw-62}" y="${yy-10}" width="60" height="20" rx="4" fill="#0b0c0e" stroke="${c}"/><text x="${pw-32}" y="${yy+4}" fill="${c}" font-size="11" text-anchor="middle">${fp(q.e)}</text>`;
+const cx=pw*.77;
+const line=(kd,px,act)=>{const tp=kd=='tp',col=tp?'#4fb4d6':'#ea4579',y2=cy(px),lab=`${tp?'TP':'SL'} ${L?'Long':'Short'} schließen`,w1=lab.length*6.4+20,w2=qs.length*6.6+16;
+let h=`<line x1="${w1+w2+12}" x2="${pw-66}" y1="${y2}" y2="${y2}" stroke="${col}" stroke-width="1" ${act||q[kd]?'':'stroke-dasharray="3 3"'}/><rect x="4" y="${y2-11}" width="${w1+w2+4}" height="22" rx="5" fill="#0b0c0e" stroke="${col}"/><text x="14" y="${y2+4.5}" fill="${col}" font-size="12">${lab}</text><text x="${w1+12}" y="${y2+4.5}" fill="${col}" font-size="12">${qs}</text><rect x="${pw-62}" y="${y2-10}" width="60" height="20" rx="4" fill="#0b0c0e" stroke="${col}"/><text x="${pw-32}" y="${y2+4}" fill="${col}" font-size="11" text-anchor="middle">${fp(px)}</text>`;
+KDH.push({id:q.id,k:kd,x1:4,x2:pw,y:y2,ln:1});
+if(act){h+=`<line x1="${cx}" x2="${cx}" y1="${Math.min(yy,y2)}" y2="${Math.max(yy,y2)}" stroke="${col}" stroke-width="1"/><circle cx="${cx}" cy="${y2}" r="4" fill="${col}"/><circle cx="${cx}" cy="${yy}" r="3.5" fill="#0b0c0e" stroke="${col}"/>`;
+const pn=(L?px-q.e:q.e-px)*q.q,ro=pn/fxIM(q)*100;h+=tip(y2,`Geschätzter Gewinn`,`${pn>=0?'+':''}${f(pn,4)}USDT(${ro>=0?'+':''}${f(ro)}%)`,pn>=0,`${tp?'TP':'SL'}-Menge`,qs+q.s)}
+return h};
+['tp','sl'].forEach(kd=>{const act=drag&&drag.k==kd;if(act)s+=line(kd,drag.px,1);else if(q[kd])s+=line(kd,q[kd],0)});
+if(KDT==q.id&&!drag)s+=tip(yy,'Aktueller Gewinn',`${un>=0?'+':''}${f(un,4)}USDT(${roi>=0?'+':''}${f(roi)}%)`,un>=0,'Betrag',qs+q.s);
+return s}
+function tip(y,l1,v1,up,l2,v2){const w=Math.min(innerWidth-20,(l1.length+v1.length)*7.4+28),dn=y-62<30,yt=dn?y+18:y-62;return `<g><rect x="4" y="${yt}" width="${w}" height="44" rx="8" fill="#f1f2f4"/><path d="${dn?`M22 ${yt}l7 -7 7 7z`:`M22 ${yt+44}l7 7 7-7z`}" fill="#f1f2f4"/><text x="14" y="${yt+18}" font-size="12.5" fill="#222">${l1}  <tspan fill="${up?'#17a3c9':'#e8336f'}">${v1}</tspan></text><text x="14" y="${yt+36}" font-size="12.5" fill="#222">${l2}  <tspan fill="#222">${v2}</tspan></text></g>`}
+/* Gesten */
+(function(){let d=null;const loc=e=>{const c=document.getElementById('kdc');if(!c)return null;const r=c.getBoundingClientRect(),t=e.touches[0]||e.changedTouches[0];return{x:t.clientX-r.left,y:t.clientY-r.top}};
+const pxAt=y=>{const Y=window.KDY;if(!Y)return 0;return Y.mx-(y-Y.top)/(Y.bot-Y.top)*(Y.mx-Y.mn)};
+addEventListener('touchstart',e=>{d=null;if(!document.getElementById('kd')||!e.target.closest||!e.target.closest('#kdc')||e.touches.length>1)return;const p=loc(e);if(!p)return;
+const h=(window.KDH||[]).filter(h=>p.x>=h.x1&&p.x<=h.x2&&Math.abs(p.y-h.y)<(h.ln?14:13)).sort((a,b)=>(b.ln?0:1)-(a.ln?0:1))[0];if(!h)return;
+if(typeof G!='undefined')G=null;if(typeof LPT!='undefined')clearTimeout(LPT);const q=S.pos.find(x=>x.id==h.id);if(!q)return;
+d={id:h.id,k:h.k,y0:p.y,mv:0,q};if(h.k!='pos'){KDG={id:h.id,k:h.k,px:h.ln?q[h.k]:q.e};KDT=null;kdPaint()}},{capture:true,passive:true});
+document.addEventListener('touchmove',e=>{if(!d||d.k=='pos')return;if(e.cancelable)e.preventDefault();e.stopPropagation();const p=loc(e);d.mv=Math.max(d.mv,Math.abs(p.y-d.y0));const k=fxK(d.q.s);KDG.px=+pxAt(p.y).toFixed(k);kdPaint()},{capture:true,passive:false});
+document.addEventListener('touchend',e=>{if(!d)return;const D=d;d=null;if(D.k=='pos'){KDT=KDT==D.id?null:D.id;kdPaint();return}
+const q=D.q,L=fxL(q),tp=D.k=='tp';let px=KDG.px;if(D.mv<5&&!q[D.k])px=q.e*(1+((L==tp)?1:-1)*.01);KDG=null;kdPaint();kdOneSheet(q.id,D.k,+(+px).toFixed(fxK(q.s)))},{capture:true,passive:true});
+})();
+/* Einzelnes TP- bzw. SL-Menü (Bestätigen speichert über das normale TP/SL) */
+function kdOneSheet(id,kind,px){const q=S.pos.find(x=>x.id==id);if(!q)return;fxNorm(q);const k=fxK(q.s);
+fxTS={id,tab:'all',tp:q.tp?String(+q.tp.toFixed(k)):'',sl:q.sl?String(+q.sl.toFixed(k)):'',tp0:q.tp?String(+q.tp.toFixed(k)):'',sl0:q.sl?String(+q.sl.toFixed(k)):'',src:q.tpS=='M'?'Mark':'Letzter',add:null,one:kind,had:!!q[kind]};
+fxTS[kind]=String(px);fxTS.tr={trg:'',cb:'',q:''};fxTS.mmr='';kdOneDraw()}
+function kdOneDraw(){const q=fxTsPos();if(!q)return cl();const kind=fxTS.one,k=fxK(q.s),p=P[q.s].p,L=fxL(q),tp=kind=='tp';
+const title=(tp?'Take Profit':'Stop Loss')+(fxTS.had?' ändern':' hinzufügen'),row=(l,v,c)=>`<div class="ln" style="height:26px"><span class="mu">${l}</span><span ${c?`style="color:${c}"`:''}>${v}</span></div>`;
+sheet(`${fxGrab}<div class="ln" style="margin:2px 0 12px"><b style="font-size:21px">${title}</b><span onclick="cl()"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 3l14 14M17 3L3 17" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span></div>
+<div style="display:flex;align-items:center;gap:6px;margin-bottom:8px"><b style="font-size:16px">${q.s}USDT</b><span class="kdtag cr">${L?'Long':'Short'} schließen</span><span class="kdtag cr">${q.lev}x</span><span class="kdtag">${q.mode||'Isolated'}</span></div>
+${row('Letzter Preis',f(p,k))}${row('Richtpreis',f(p*(1-.0002),k))}${row('Eintrittspreis',f(q.e,k))}${row('Geschätzter Liq.-Preis',f(fxLiq(q),k),'#f5a623')}
+${fxTpBlk(kind).replace(/<div class="ln" style="margin:18px 0 8px"><b style="font-size:16px">([^<]*)<\/b>/,'<div class="ln" style="margin:18px 0 8px"><b style="font-size:17px">$1</b><span style="display:flex;align-items:center;gap:14px;color:var(--mu)"><span onclick="fxTS.'+kind+'=\'\';kdOneDraw()">🗑</span><span style="width:1px;height:18px;background:var(--ln)"></span><label style="display:flex;align-items:center;gap:6px;color:#fff"><i style="width:16px;height:16px;border:1.5px solid #8d9097;border-radius:4px"></i>Limit</label></span>').replace(/<span onclick="fxTS\.(tp|sl)='';fxTpDraw\(\)" style="color:var\(--mu\)">🗑<\/span>/,'')}
+<div class="in" style="margin-top:12px"><small class="lb2">Betrag(${q.s})</small><input value="${f(q.q,fxD(q.s))}" readonly></div><div class="kdsl"><i></i><b></b><b></b><b></b><b></b><b class="on"></b></div>
+<p style="font-size:13px;color:var(--mu);margin:8px 0 0">Positionsgröße: <span style="color:#fff">${f(q.q,fxD(q.s))} ${q.s}</span></p>
+<button id="tsok" class="wbtn" style="margin-top:18px" onclick="fxTsOk()">Bestätigen</button>`);fxTsBtn()}
+(function(){const o=window.fxTpDraw;window.fxTpDraw=function(){if(typeof fxTS!='undefined'&&fxTS&&fxTS.one)return kdOneDraw();return o.apply(this,arguments)};
+const s=document.createElement('style');s.textContent=`.kdtag{font-size:12.5px;border:1px solid #3a3d44;border-radius:5px;padding:1px 6px;color:#d6d8dc}.kdtag.cr{border-color:#6b2b42;color:#ea4579}.kdsl{position:relative;display:flex;justify-content:space-between;align-items:center;height:22px;margin:8px 2px 0}.kdsl i{position:absolute;left:0;right:0;top:10px;height:2px;background:#fff}.kdsl b{position:relative;width:9px;height:9px;background:#fff;transform:rotate(45deg);border-radius:1px}.kdsl b.on{width:13px;height:13px}`;document.head.appendChild(s)})();
