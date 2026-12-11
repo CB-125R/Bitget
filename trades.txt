@@ -1,2 +1,1 @@
 KONTO | Futures   | 1000
-LIMIT | 2026-12-11 12:33:37 | BTC | SHORT | menge=0.0577 | preis=46974.3 | hebel=3x
