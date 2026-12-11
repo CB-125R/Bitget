@@ -110,3 +110,11 @@ const st=document.createElement('style');st.textContent=`#kd{position:fixed;inse
 #kd .kdbs{font-size:12px}#kd .kdoh,#kd .kdor,#kd .kdtr,#kd .kdlg{font-size:12px}#kd .kdor{height:25px}#kd .kdtr{height:26px}
 #kd .kdist{font-size:13px}#kd .kdir{font-size:13.5px}
 #kd .kdft{padding:7px 15px calc(env(safe-area-inset-bottom,0px) + 7px);gap:10px!important}#kd .kdtl{font-size:11px;gap:3px;width:38px}#kd .kdtl svg{width:20px;height:20px}#kd .kdft .wbtn,#kd .kdft button{height:40px;font-size:15px;border-radius:10px}`;document.head.appendChild(s)})();
+
+/* eigene Bilder (nur wenn im Repository vorhanden): chart-logo.png/.jpeg hinter den Kerzen, maskottchen.png fest über dem Traden-Button */
+(function(){const tryL=(l,cb)=>{if(!l.length)return;const i=new Image();i.onload=()=>cb(l[0]);i.onerror=()=>tryL(l.slice(1),cb);i.src=l[0]};
+tryL(['chart-logo.png?v=4','chart-logo.jpeg?v=4','chart-logo.jpg?v=4'],u=>{window.CLOGO=u;if(window.kdPaint&&document.getElementById('kd'))kdPaint()});
+tryL(['maskottchen.png?v=4'],u=>{window.KMAS=u;kdMas()});
+const s=document.createElement('style');s.textContent=`#kdmas{position:absolute;right:12px;width:52px;height:52px;object-fit:contain;z-index:30;pointer-events:none}`;document.head.appendChild(s)})();
+function kdMas(){const kd=document.getElementById('kd');if(!kd||!window.KMAS)return;const ft=kd.querySelector('.kdft');if(!ft)return;let m=document.getElementById('kdmas');if(!m){m=document.createElement('img');m.id='kdmas';m.alt='';m.src=KMAS;kd.appendChild(m)}m.style.bottom=(ft.offsetHeight+8)+'px'}
+setInterval(()=>{if(document.getElementById('kd')&&!document.getElementById('kdmas'))kdMas()},700);
