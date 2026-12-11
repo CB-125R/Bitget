@@ -137,7 +137,7 @@ const st=document.createElement('style');st.textContent=`
 html.hom.hcc .hfab{display:flex}.hcur{display:inline-flex;align-items:center;gap:6px;cursor:pointer}#hcm{position:fixed;z-index:60;width:110px;background:#17181b;border-radius:12px;padding:6px 0;box-shadow:0 10px 30px rgba(0,0,0,.6);opacity:0;transform:translateY(-6px);transition:opacity .18s,transform .18s}#hcm.on{opacity:1;transform:none}#hcm div{display:flex;align-items:center;gap:8px;padding:11px 16px;font-size:15px;color:#8d9097}#hcm div.on{color:#fff;background:#1e1f23}#hmas{position:fixed;right:14px;bottom:calc(var(--nb,8px) + var(--nh,62px) + 92px);width:64px;height:auto;z-index:7;display:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}html.hom #hmas{display:block}`;document.head.appendChild(st);
 
 /* eigenes Maskottchen: maskottchen.png aus dem Repository, rechts über der Taskleiste (nur Startseite) */
-(function(){const im=new Image();im.onload=()=>{const d=document.createElement('img');d.id='hmas';d.src=im.src;d.alt='';d.onclick=()=>go('trade','BTC');document.body.appendChild(d)};im.src='maskottchen.png?v='+Date.now()})();
+if(0)(function(){const im=new Image();im.onload=()=>{const d=document.createElement('img');d.id='hmas';d.src=im.src;d.alt='';d.onclick=()=>go('trade','BTC');document.body.appendChild(d)};im.src='maskottchen.png?v='+Date.now()})();
 
 /* Gesamtwert: verbergen (Auge) und Währung wählen (BTC, USDT, USDC, EUR) */
 try{U.hhide=localStorage.getItem('pt_hhide')=='1'}catch(e){}if(!U.hcur){try{U.hcur=localStorage.getItem('pt_hcur')||'BTC'}catch(e){U.hcur='BTC'}}

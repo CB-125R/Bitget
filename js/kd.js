@@ -96,3 +96,17 @@ const st=document.createElement('style');st.textContent=`#kd{position:fixed;inse
 .kdft{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:16px;padding:10px 15px calc(env(safe-area-inset-bottom,0px) + 10px);background:var(--bg)}.kdtl{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:13px;width:42px}.kdft{gap:12px!important}.kdft button{margin-left:6px}
 .kdmg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.kdmg span{height:44px;border:1.5px solid #2e3035;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px}.kdmg span.on{border-color:#fff}.kdmp{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--ln);margin:22px -18px 0;padding:18px 18px 4px;font-size:15.5px}body:has(#kd) #ov{z-index:80!important}.kdft button{flex:1;height:44px;border:0;border-radius:12px;background:#fff;color:#000;font-size:17px;font-weight:700}`;document.head.appendChild(st);
 })();
+/* kompaktere Größen für alles außerhalb des Charts (an Screenshots angeglichen) */
+(function(){const s=document.createElement('style');s.textContent=`
+#kd .kdh{height:44px;gap:14px!important}#kd .kdh .kdt b{font-size:18px}#kd .kdh .tg{font-size:11px;padding:0 4px}#kd .kdh svg{width:20px;height:20px}#kd .kdai{font-size:17px}#kd #kdhp{font-size:12px}
+#kd .kdtb{font-size:14.5px;gap:19px;margin-top:2px}#kd .kdtb>*{padding-bottom:7px}
+#kd .kds{padding:10px 0 10px}#kd .kds .mu{font-size:12.5px}#kd .kdbig{font-size:29px;margin:0 0 2px}#kd .kds>div:first-child>div:nth-child(3){font-size:12px}#kd .kds>div:first-child>div:nth-child(4){font-size:11px!important;margin-top:2px!important}
+#kd .kdsr{font-size:10.5px;gap:3px 12px}#kd .kdsr b{font-weight:500}
+#kd .kdtf{font-size:12.5px;padding:4px 15px 8px}#kd .kdtf svg{width:17px;height:17px}#kd .kdtf span.on{padding:3px 8px}
+#kd .kdma{font-size:10.5px}
+#kd .kdin{font-size:13px;gap:20px;padding:9px 15px}
+#kd .kdpf{padding:10px 15px;font-size:12.5px}#kd .kdpf b,#kd .kdpf span{font-size:12.5px}
+#kd .kdbt{font-size:16px;gap:22px;margin:12px 0 10px}
+#kd .kdbs{font-size:12px}#kd .kdoh,#kd .kdor,#kd .kdtr,#kd .kdlg{font-size:12px}#kd .kdor{height:25px}#kd .kdtr{height:26px}
+#kd .kdist{font-size:13px}#kd .kdir{font-size:13.5px}
+#kd .kdft{padding:7px 15px calc(env(safe-area-inset-bottom,0px) + 7px);gap:10px!important}#kd .kdtl{font-size:11px;gap:3px;width:38px}#kd .kdtl svg{width:20px;height:20px}#kd .kdft .wbtn,#kd .kdft button{height:40px;font-size:15px;border-radius:10px}`;document.head.appendChild(s)})();
