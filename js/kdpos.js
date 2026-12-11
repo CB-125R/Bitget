@@ -2,10 +2,11 @@
 window.KDG=null;window.KDT=null;
 function kdPosSvg(q,o){const{pw,cy,fp,L,un,roi,c,yy,yr,top,bot}=o,inV=v=>{const t=yr(v);return t>=top+2&&t<=bot-2},k=fxK(q.s),qs=String(+q.q.toFixed(4)),cw=t=>t.length*5.6+12,H=17;let s='',x=4;
 const box=(t,fill,col,w)=>{const r=`<rect x="${x}" y="${yy-H/2}" width="${w}" height="${H}" rx="4" fill="${fill}" stroke="${col}" stroke-width=".9"/><text x="${x+w/2}" y="${yy+3.8}" fill="${fill==col?'#fff':col}" font-size="10.5" text-anchor="middle">${t}</text>`;const b={x1:x,x2:x+w};x+=w+3;return [r,b]};
-const t1=(L?'Long':'Short')+(roi>=0?'+':'')+roi.toFixed(2)+'%';let r=box(t1,c,c,cw(t1));s+=r[0];KDH.push({id:q.id,k:'pos',x1:r[1].x1,x2:r[1].x2,y:yy});
-r=box(qs,'#0b0c0e',c,cw(qs));s+=r[0];KDH.push({id:q.id,k:'pos',x1:r[1].x1,x2:r[1].x2,y:yy});
+const t1=(L?'Long':'Short')+(roi>=0?'+':'')+roi.toFixed(2)+'%',w1=cw(t1),w2=cw(qs);let r;
+s+=`<rect x="4" y="${yy-H/2}" width="${w1+w2}" height="${H}" rx="4" fill="#0b0c0e" stroke="${c}" stroke-width=".9"/><path d="M8 ${yy-H/2}h${w1-4}v${H}h-${w1-4}a4 4 0 0 1 -4 -4v-${H-8}a4 4 0 0 1 4 -4z" fill="${c}"/><text x="${4+w1/2}" y="${yy+3.8}" fill="#fff" font-size="10.5" text-anchor="middle">${t1}</text><text x="${4+w1+w2/2}" y="${yy+3.8}" fill="${c}" font-size="10.5" text-anchor="middle">${qs}</text>`;
+KDH.push({id:q.id,k:'pos',x1:4,x2:4+w1+w2,y:yy});x=4+w1+w2+3;
 const drag=KDG&&KDG.id==q.id?KDG:null;
-['tp','sl'].forEach(kd=>{if(q[kd]||(drag&&drag.k==kd))return;const t=kd.toUpperCase();r=box(t,'#0b0c0e',c,24);s+=r[0];KDH.push({id:q.id,k:kd,x1:r[1].x1,x2:r[1].x2,y:yy})});
+['tp','sl'].forEach(kd=>{if(KDT!=q.id||q[kd]||(drag&&drag.k==kd))return;const t=kd.toUpperCase();r=box(t,'#0b0c0e',c,24);s+=r[0];KDH.push({id:q.id,k:kd,x1:r[1].x1,x2:r[1].x2,y:yy})});
 const xe=x;if(!inV(q.e)){s='';KDH=KDH.filter(h=>h.id!=q.id)}else s=`<line x1="${xe}" x2="${pw-66}" y1="${yy}" y2="${yy}" stroke="${c}" stroke-width="1" stroke-dasharray="3 3"/>`+s+`<rect x="${pw-58}" y="${yy-8}" width="56" height="16" rx="4" fill="#0b0c0e" stroke="${c}" stroke-width=".9"/><text x="${pw-30}" y="${yy+3.6}" fill="${c}" font-size="10" text-anchor="middle">${fp(q.e)}</text>`;RTY.push(yy);
 const cx=pw*.77;
 const line=(kd,px,act)=>{const tp=kd=='tp',col=tp?'#4fb4d6':'#ea4579',y2=cy(px),lab=`${tp?'TP':'SL'} ${L?'Long':'Short'} schließen`,w1=lab.length*5.4+14,w2=qs.length*5.6+10;RTY.push(y2);
@@ -17,17 +18,17 @@ return h};
 ['tp','sl'].forEach(kd=>{const act=drag&&drag.k==kd;if(act)s+=line(kd,drag.px,1);else if(q[kd]&&inV(q[kd]))s+=line(kd,q[kd],0)});
 if(KDT==q.id&&!drag&&inV(q.e))s+=tip(yy,'Aktueller Gewinn',`${un>=0?'+':''}${f(un,4)}USDT(${roi>=0?'+':''}${f(roi)}%)`,un>=0,'Betrag',qs+q.s);
 return s}
-function tip(y,l1,v1,up,l2,v2){const w=Math.min(innerWidth-20,(l1.length+v1.length)*7.4+28),dn=y-62<30,yt=dn?y+18:y-62;return `<g><rect x="4" y="${yt}" width="${w}" height="44" rx="8" fill="#f1f2f4"/><path d="${dn?`M22 ${yt}l7 -7 7 7z`:`M22 ${yt+44}l7 7 7-7z`}" fill="#f1f2f4"/><text x="14" y="${yt+18}" font-size="12.5" fill="#222">${l1}  <tspan fill="${up?'#17a3c9':'#e8336f'}">${v1}</tspan></text><text x="14" y="${yt+36}" font-size="12.5" fill="#222">${l2}  <tspan fill="#222">${v2}</tspan></text></g>`}
+function tip(y,l1,v1,up,l2,v2){const w=Math.min(innerWidth-20,(l1.length+v1.length)*6.1+22),dn=y-50<30,yt=dn?y+15:y-50;return `<g><rect x="4" y="${yt}" width="${w}" height="36" rx="7" fill="#f1f2f4"/><path d="${dn?`M18 ${yt}l6 -6 6 6z`:`M18 ${yt+36}l6 6 6-6z`}" fill="#f1f2f4"/><text x="12" y="${yt+15}" font-size="10.5" fill="#222">${l1}  <tspan fill="${up?'#17a3c9':'#e8336f'}">${v1}</tspan></text><text x="12" y="${yt+29}" font-size="10.5" fill="#222">${l2}  <tspan fill="#222">${v2}</tspan></text></g>`}
 /* Gesten */
 (function(){let d=null;const loc=e=>{const c=document.getElementById('kdc');if(!c)return null;const r=c.getBoundingClientRect(),t=e.touches[0]||e.changedTouches[0];return{x:t.clientX-r.left,y:t.clientY-r.top}};
 const pxAt=y=>{const Y=window.KDY;if(!Y)return 0;return Y.mx-(y-Y.top)/(Y.bot-Y.top)*(Y.mx-Y.mn)};
-addEventListener('touchstart',e=>{d=null;if(!document.getElementById('kd')||!e.target.closest||!e.target.closest('#kdc')||e.touches.length>1)return;const p=loc(e);if(!p)return;
+let OC=null;addEventListener('touchstart',e=>{d=null;OC=null;if(KDT&&e.touches.length==1){const t=e.touches[0],pp=loc(e),hit=pp&&e.target.closest&&e.target.closest('#kdc')&&(window.KDH||[]).some(h=>pp.x>=h.x1&&pp.x<=h.x2&&Math.abs(pp.y-h.y)<11);if(!hit)OC={x:t.clientX,y:t.clientY}}if(!document.getElementById('kd')||!e.target.closest||!e.target.closest('#kdc')||e.touches.length>1)return;const p=loc(e);if(!p)return;
 const hx=(window.KDH||[]).filter(h=>p.x>=h.x1&&p.x<=h.x2&&Math.abs(p.y-h.y)<11).length;if(!hx&&p.x>(document.getElementById('kdc').clientWidth-62)){if(typeof G!='undefined')G=null;if(typeof LPT!='undefined')clearTimeout(LPT);d={k:'vz',y0:p.y,v0:CV.vz||1};return}
 const h=(window.KDH||[]).filter(h=>p.x>=h.x1&&p.x<=h.x2&&Math.abs(p.y-h.y)<11).sort((a,b)=>(b.ln?0:1)-(a.ln?0:1))[0];if(!h)return;
 if(typeof G!='undefined')G=null;if(typeof LPT!='undefined')clearTimeout(LPT);const q=S.pos.find(x=>x.id==h.id);if(!q)return;
 d={id:h.id,k:h.k,y0:p.y,mv:0,q};if(h.k!='pos'){KDG={id:h.id,k:h.k,px:h.ln?q[h.k]:q.e};KDT=null;kdPaint()}},{capture:true,passive:true});
 document.addEventListener('touchmove',e=>{if(!d||d.k=='pos')return;if(e.cancelable)e.preventDefault();e.stopPropagation();const p=loc(e);if(d.k=='vz'){CV.vz=Math.max(.25,Math.min(6,d.v0*Math.exp((p.y-d.y0)/180)));kdPaint();return}d.mv=Math.max(d.mv,Math.abs(p.y-d.y0));const k=fxK(d.q.s);KDG.px=+pxAt(p.y).toFixed(k);kdPaint()},{capture:true,passive:false});
-document.addEventListener('touchend',e=>{if(!d)return;const D=d;d=null;if(D.k=='vz')return;if(D.k=='pos'){KDT=KDT==D.id?null:D.id;kdPaint();return}
+document.addEventListener('touchend',e=>{if(OC){const t=e.changedTouches[0];if(Math.hypot(t.clientX-OC.x,t.clientY-OC.y)<10&&KDT){KDT=null;kdPaint()}OC=null}if(!d)return;const D=d;d=null;if(D.k=='vz')return;if(D.k=='pos'){KDT=KDT==D.id?null:D.id;kdPaint();return}
 const q=D.q,L=fxL(q),tp=D.k=='tp';let px=KDG.px;if(D.mv<5&&!q[D.k])px=q.e*(1+((L==tp)?1:-1)*.01);KDG=null;kdPaint();kdOneSheet(q.id,D.k,+(+px).toFixed(fxK(q.s)))},{capture:true,passive:true});
 })();
 /* Einzelnes TP- bzw. SL-Menü (Bestätigen speichert über das normale TP/SL) */
