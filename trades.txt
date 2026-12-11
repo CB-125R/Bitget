@@ -1,2 +1,2 @@
 KONTO | Futures   | 1000
-FUTURES | 2026-12-05 14:12 | BTC | LONG | menge=0.06 | einstieg=41323.2 | hebel=3x | gebuehr=1.4876352
+FUTURES | 2026-12-05 14:12:00 | BTC | LONG | menge=0.06 | einstieg=41323.2 | hebel=3x | sl=42181.7 | gebuehr=1.4876352
