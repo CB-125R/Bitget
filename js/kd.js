@@ -66,7 +66,10 @@ window.kdDraw=()=>{const s=U.sym,c=document.getElementById('kdc'),v=document.get
 function kdAll(){const s=U.sym,h=document.getElementById('kdhd'),b=document.getElementById('kdb');if(h)h.innerHTML=head(s);if(b)b.innerHTML=body(s)}
 function kdLight(){const s=U.sym,b=document.getElementById('kdb');if(!b)return;const hp=document.getElementById('kdhp'),o=P[s];if(hp)hp.innerHTML=`<span class="${o.p>=o.l?'cu':'cr'}">${f(o.p,o.k)}</span>&nbsp; ${pc(s)}`;if(K.tab!='Chart'){return}
 const st=b.querySelector('.kds');if(st)st.outerHTML=stats(s);const pf=document.getElementById('kdpf');if(pf)pf.innerHTML=perf(s);const bb=document.getElementById('kdbb');if(bb)bb.innerHTML=K.bt=='Orderbuch'?obH(s):K.bt=='Tiefe'?depth(s):trades(s)}
-let tk=0;function kdTick(){if(!document.getElementById('kd'))return clearInterval(K.iv);tk++;if(K.bt=='Trades'||tk%3==0)loadTr(U.sym);kdLight();if(K.tab=='Chart'&&tk%2==0)kdDraw()}
+let tk=0;function kdTick(){if(!document.getElementById('kd'))return clearInterval(K.iv);tk++;if(K.bt=='Trades'||tk%3==0)loadTr(U.sym);kdLight();if(K.tab=='Chart'&&!(typeof G!='undefined'&&G)&&!(window.KDG)&&!KDANI&&Date.now()-(typeof BUSY!='undefined'?BUSY:0)>900)kdPaint()}
+/* Tipp auf den Preis-Knopf (Vergangenheit) → weich zurück zur aktuellen Kerze */
+let KDANI=0;function kdNow(){const s0=CV.sh,t0=performance.now(),D=420;KDANI=1;const st=now=>{const t=Math.min(1,(now-t0)/D),e=1-Math.pow(1-t,3);CV.sh=s0+(-6-s0)*e;kdPaint();if(t<1)requestAnimationFrame(st);else KDANI=0};requestAnimationFrame(st)}
+document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#kdc');const n=window.KDNOW;if(!c||!n)return;const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(x>=n.x1&&x<=n.x2&&Math.abs(y-n.y)<16)kdNow()});
 /* Gesten kommen vom normalen Chart-Handler (.cht); hier nur Chart + Volumen gemeinsam neu zeichnen */
 window.kdPaint=()=>{const s=U.sym,c=document.getElementById('kdc'),v=document.getElementById('kdv'),W=Math.round(innerWidth);if(c){window.KDC=1;c.innerHTML=chart(s,Math.round(innerHeight*.46),W);window.KDC=0};if(v)v.innerHTML=vol(s,W,96)};
 document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('.cdw');if(c&&U.tab=='trade')kdOpen()});
