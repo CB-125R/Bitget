@@ -3,7 +3,7 @@ const FEE_T=.0006,FEE_M=.00019;
 const fn8=v=>String(+(+v).toFixed(8)),fn2=v=>String(+(+v).toFixed(6));
 const fdt=t=>{const d=new Date(t),q=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+q(d.getMonth()+1)+'-'+q(d.getDate())+' '+q(d.getHours())+':'+q(d.getMinutes())+':'+q(d.getSeconds())};
 const cnote=x=>String(x).replace(/[|\r\n#]/g,' ').trim();
-const fLine=o=>['FUTURES',fdt(o.t),o.s,o.side=='L'?'LONG':'SHORT','menge='+fn8(o.q),'einstieg='+fn8(o.e),'hebel='+o.lev+'x'].concat(o.mg>0?['margin='+fn8(o.mg)]:[],o.x?['ausstieg='+fn8(o.x),'ausstiegsdatum='+fdt(o.tx)]:[],o.tp?['tp='+fn8(o.tp)]:[],o.sl?['sl='+fn8(o.sl)]:[],o.fee?['gebuehr='+fn8(o.fee)]:[],o.note?['notiz='+cnote(o.note)]:[]).join(' | ');
+const fLine=o=>['FUTURES',fdt(o.t),o.s,o.side=='L'?'LONG':'SHORT','menge='+fn8(o.q),'einstieg='+fn8(o.e),'hebel='+o.lev+'x'].concat(o.mg>0?['margin='+fn8(o.mg)]:[],o.x?['ausstieg='+fn8(o.x),'ausstiegsdatum='+fdt(o.tx)]:[],o.tp?['tp='+fn8(o.tp)]:[],o.tp&&o.tq>0&&o.tq<o.q-1e-12?['tpmenge='+fn8(o.tq)]:[],o.sl?['sl='+fn8(o.sl)]:[],o.sl&&o.sq>0&&o.sq<o.q-1e-12?['slmenge='+fn8(o.sq)]:[],o.fee?['gebuehr='+fn8(o.fee)]:[],o.note?['notiz='+cnote(o.note)]:[]).join(' | ');
 const limLine=o=>['LIMIT',fdt(o.t),o.s,o.side=='L'?'LONG':'SHORT','menge='+fn8(o.q),'preis='+fn8(o.e),'hebel='+o.lev+'x'].concat(o.trg>0?['trigger='+fn8(o.trg),'triggerrichtung='+(o.td=='le'?'le':'ge'),'ausfuehrung='+(o.ex=='Limit'?'Limit':'Markt'),'preistyp='+(o.pt||'Marktpreis')]:[],o.tp?['tp='+fn8(o.tp)]:[],o.sl?['sl='+fn8(o.sl)]:[],o.note?['notiz='+cnote(o.note)]:[]).join(' | ');
 const sLine=o=>['SPOT',fdt(o.t),o.s,o.B?'KAUF':'VERKAUF','menge='+fn8(o.q),'preis='+fn8(o.p)].concat(o.note?['notiz='+cnote(o.note)]:[]).join(' | ');
 const addL=(text,ls)=>text.replace(/\s*$/,'')+'\n'+ls.join('\n')+'\n';
@@ -26,8 +26,8 @@ if(await ghOp(t=>addL(repLine(t,q.id,{x:p,tx:now,fa:q.q*p*FEE_T}),[fLine(o)]),'P
 async function fTps(id){const tp=num($('#ttp').value),sl=num($('#tsl').value);cl();if(await ghOp(t=>repLine(t,id,{tp,sl}),'TP/SL'))toast('TP/SL gespeichert')}
 function chkL(text,id){const ln=id-1e6,L=text.split(/\r?\n/),c=L[ln-1]!=null?parseTrades(L[ln-1]).fut[0]:null,b=fo(id);
 if(!c||!b||c.s!=b.s||c.side!=b.side||Math.abs(c.q-b.q)>1e-9||Math.abs(c.e-b.e)>1e-9||c.x)throw new Error('Datei hat sich geändert – bitte synchronisieren');return{L,c,ln}}
-function partLine(text,id,cq,px,now){const{L,c,ln}=chkL(text,id),r=cq/c.q,m=c.mg>0?c.mg:c.q*c.e/c.lev;
-const rest=Object.assign({},c,{q:c.q-cq,mg:m*(1-r),fee:c.fee*(1-r)}),done=Object.assign({},c,{q:cq,mg:m*r,fee:c.fee*r+cq*px*FEE_T,x:px,tx:now,tp:0,sl:0,note:((c.note?c.note+' ':'')+'teilweise geschlossen').trim()});
+function partLine(text,id,cq,px,now,ov){const{L,c,ln}=chkL(text,id),r=cq/c.q,m=c.mg>0?c.mg:c.q*c.e/c.lev;
+const rest=Object.assign({},c,{q:c.q-cq,mg:m*(1-r),fee:c.fee*(1-r)},ov||{});if(rest.tq>=rest.q)rest.tq=0;if(rest.sq>=rest.q)rest.sq=0;const done=Object.assign({},c,{q:cq,mg:m*r,fee:c.fee*r+cq*px*FEE_T,x:px,tx:now,tp:0,sl:0,tq:0,sq:0,note:((c.note?c.note+' ':'')+'teilweise geschlossen').trim()});
 L[ln-1]=fLine(rest);return addL(L.join('\n'),[fLine(done)])}
 async function fPart(id,cq,px){const q=S.pos.find(x=>x.id==id);if(!q)return false;px=px>0?px:P[q.s].p;if(cq>=q.q-1e-9)return fClose([id],'Position schließen');const now=NOWT();
 const ok=await ghOp(t=>partLine(t,id,cq,px,now),'Teilweise schließen');if(ok)toast('Teilweise geschlossen – gespeichert');return ok}
@@ -38,6 +38,7 @@ let FAB=0,FAT=0;
 function fAuto(){if(FAB||GHB||Date.now()<FAT||typeof fxLiq!='function')return;
 for(const q of S.pos){if(!q.f)continue;const p=P[q.s].p,L=q.side=='L';let x=0,why='';
 if(q.tp&&(L?p>=q.tp:p<=q.tp)){x=q.tp;why='Take Profit'}else if(q.sl&&(L?p<=q.sl:p>=q.sl)){x=q.sl;why='Stop Loss'}
+if(x&&why!='Liquidation'){const pq=why=='Take Profit'?q.tq:q.sq;if(pq>0&&pq<q.q-1e-9){FAB=1;const id=q.id,now=NOWT(),ov=why=='Take Profit'?{tp:0,tq:0}:{sl:0,sq:0};ghOp(t=>partLine(t,id,pq,x,now,ov),why+' teilweise '+q.s).then(ok=>{FAB=0;if(ok)toast(why+' ausgelöst – '+f(pq,fxD(q.s))+' '+q.s+' geschlossen');else FAT=Date.now()+30000});return}}
 else{let lq=0;try{lq=fxLiq(q)}catch(e){}if(lq>0&&(L?p<=lq:p>=lq)){x=lq;why='Liquidation'}}
 if(!x)continue;FAB=1;const id=q.id,now=NOWT();
 ghOp(t=>repLine(t,id,{x,tx:now,fa:q.q*x*FEE_T}),why+' '+q.s).then(ok=>{FAB=0;if(ok)toast(why+' ausgelöst – '+q.s+' geschlossen');else FAT=Date.now()+30000});return}}

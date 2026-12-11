@@ -62,8 +62,8 @@ for(const q of [...S.pos]){if(!S.pos.includes(q))continue;const p=P[q.s].p,L=fxL
 const lq=fxLiq(q);if(q.q>0&&(L?p<=lq:p>=lq)){fxLiquidate(q);continue}
 if(q.amc&&fxMMR(q)>=80){const add=Math.min(S.fb,Math.max(0,fxMM(q)/.5-(q.m+fxUp(q))));if(add>0){S.fb-=add;q.m+=add}}
 if(q.mmrsl&&fxMMR(q)>=q.mmrsl){fxClose(q,q.q,p,false,'MMR SL');continue}
-if(q.tp&&(L?p>=q.tp:p<=q.tp)){const t=q.tp;q.tp=0;fxClose(q,q.q,p,false,'TP');if(!S.pos.includes(q))continue}
-if(q.sl&&(L?p<=q.sl:p>=q.sl)){q.sl=0;fxClose(q,q.q,p,false,'SL');if(!S.pos.includes(q))continue}
+if(q.tp&&(L?p>=q.tp:p<=q.tp)){const cq=q.tq>0&&q.tq<q.q?q.tq:q.q;q.tp=0;q.tq=0;fxClose(q,cq,p,false,'TP');if(!S.pos.includes(q))continue}
+if(q.sl&&(L?p<=q.sl:p>=q.sl)){const cq=q.sq>0&&q.sq<q.q?q.sq:q.q;q.sl=0;q.sq=0;fxClose(q,cq,p,false,'SL');if(!S.pos.includes(q))continue}
 for(const e of [...q.ptp]){if(!S.pos.includes(q))break;const ge=e.type=='TP'?L:!L;if(ge?p>=e.trig:p<=e.trig){q.ptp=q.ptp.filter(x=>x!==e);fxClose(q,e.q,p,false,e.type)}}
 if(q.tr&&S.pos.includes(q)){const t=q.tr;if(!t.armed&&(L?p>=t.trg:p<=t.trg)){t.armed=1;t.ext=p}if(t.armed){t.ext=L?Math.max(t.ext,p):Math.min(t.ext,p);if(L?p<=t.ext*(1-t.cb/100):p>=t.ext*(1+t.cb/100)){q.tr=null;fxClose(q,Math.min(t.q,q.q),p,false,'Trailing')}}}}}
 eng=fxEng;
