@@ -1,3 +1,4 @@
 KONTO | Futures   | 1000
 FUTURES | 2026-12-11 12:33:59 | BTC | SHORT | menge=2.8895 | einstieg=46938.48 | hebel=150x | ausstieg=46935.4 | ausstiegsdatum=2026-12-11 12:36:22 | sl=46935.4 | gebuehr=162.74914576 | notiz=live
 FUTURES | 2026-12-11 16:28:29 | BTC | LONG | menge=0.0124 | einstieg=46149.22 | hebel=3x | ausstieg=46813.23 | ausstiegsdatum=2026-12-11 16:57:27 | gebuehr=0.69164063 | notiz=live
+FUTURES | 2026-12-11 17:06:09 | BTC | SHORT | menge=0.0497 | einstieg=46630.41 | hebel=3x | gebuehr=1.39051883 | notiz=live
