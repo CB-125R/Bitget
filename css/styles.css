@@ -168,3 +168,5 @@ html.trd #pl>.aa{position:sticky;top:calc(var(--hfh,0px) + var(--bth,0px));z-ind
 .vip2{background:#1a1b1e;border-radius:16px;padding:18px 16px 16px;margin:4px 0 0}.vip2t{display:flex;justify-content:space-between;align-items:center}.vip2t b{font-size:22px;font-weight:800}
 .vip2p{color:#9a9da4;font-size:14.5px;margin:14px 0 12px}.vip2b{position:relative;height:6px;border-radius:3px;background:#24262a}.vip2b i{position:absolute;left:0;top:0;bottom:0;min-width:6px;border-radius:3px;background:#f5d28b}
 .vip2f{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:13px;color:#9a9da4;white-space:nowrap;gap:8px}.vip2f span:first-child{display:flex;align-items:center;gap:8px;color:#fff}.vip2f b{color:#fff;font-weight:500}
+
+.tfi.tfc{padding:10px 14px 10px 12px;display:flex;align-items:center}
