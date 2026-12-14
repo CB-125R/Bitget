@@ -11,7 +11,7 @@ function hl(s){const o=P[s];if(o.hi&&o.lo)return[o.hi,o.lo];const a=H[s]||[];let
 const ma=(a,n)=>a.length<n?0:a.slice(-n).reduce((x,c)=>x+c.c,0)/n;
 const pc=s=>{const c=chg(s);return `<span class="${col(c)}">${c>=0?'+':''}${f(c)}%</span>`};
 /* Kopf */
-const head=s=>{const o=P[s];return `<div class="kdh"><span onclick="kdClose()">${BK}</span><div class="kdt"><div><b>${s}USDT</b> <span class="tg">Perpetual</span> <i class="tri"></i></div><small id="kdhp"><span class="${o.p>=o.l?'cu':'cr'}">${f(o.p,o.k)}</span>&nbsp; ${pc(s)}</small></div><span class="kdai">Ai</span><span class="kdst ${S.fav.includes(s)?'on':''}" onclick="kdFav()"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span><span style="display:flex">${mi('dots')}</span></div>
+const head=s=>{const o=P[s];return `<div class="kdh"><span onclick="kdClose()">${BK}</span><div class="kdt"><div><b>${s}USDT</b> <span class="tg">Perpetual</span> <i class="tri"></i></div><small id="kdhp"><span class="${o.p>=o.l?'cu':'cr'}">${f(o.p,o.k)}</span>&nbsp; ${pc(s)}</small></div><video class="kdaiv" src="AI-OL.mp4?v=1" muted autoplay loop playsinline onerror="this.outerHTML='<span class=kdai>Ai</span>'"></video><span class="kdst ${S.fav.includes(s)?'on':''}" onclick="kdFav()"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></span><span style="display:flex">${mi('dots')}</span></div>
 <div class="kdtb">${['Chart','KI-Signale','Plaza','Info','Tools'].map(t=>`<span class="${K.tab==t?'on':''}" onclick="kdTab('${t}')">${t}</span>`).join('')}</div>`};
 /* Kennzahlen */
 const stats=s=>{const o=P[s];if(o.p>o.l)K.pc='cu';else if(o.p<o.l)K.pc='cr';const [hi,lo]=hl(s),vu=pv(s);return `<div class="kds"><div><div class="mu" style="display:flex;align-items:center;gap:6px">Letzter Preis <i class="tri" style="border-top-color:var(--mu)"></i></div><div class="kdbig ${o.p>o.l?'cu':o.p<o.l?'cr':(K.pc||'')}">${f(o.p,o.k)}</div><div><span style="color:#d6d8dc">≈€${f(o.p*EUR,2)}</span>&nbsp; ${pc(s)}</div><div class="mu" style="font-size:13px;margin-top:4px">Richtpreis ${f(o.p*(1-.0002),o.k)}</div></div>
@@ -113,8 +113,10 @@ const st=document.createElement('style');st.textContent=`#kd{position:fixed;inse
 
 /* eigene Bilder (nur wenn im Repository vorhanden): chart-logo.png/.jpeg hinter den Kerzen, maskottchen.png fest über dem Traden-Button */
 (function(){const tryL=(l,cb)=>{if(!l.length)return;const i=new Image();i.onload=()=>cb(l[0]);i.onerror=()=>tryL(l.slice(1),cb);i.src=l[0]};
-tryL(['chart-logo.png?v=4','chart-logo.jpeg?v=4','chart-logo.jpg?v=4'],u=>{window.CLOGO=u;if(window.kdPaint&&document.getElementById('kd'))kdPaint()});
-tryL(['maskottchen.png?v=4'],u=>{window.KMAS=u;kdMas()});
-const s=document.createElement('style');s.textContent=`#kdmas{position:absolute;right:12px;width:52px;height:52px;object-fit:contain;z-index:30;pointer-events:none}`;document.head.appendChild(s)})();
-function kdMas(){const kd=document.getElementById('kd');if(!kd||!window.KMAS)return;const ft=kd.querySelector('.kdft');if(!ft)return;let m=document.getElementById('kdmas');if(!m){m=document.createElement('img');m.id='kdmas';m.alt='';m.src=KMAS;kd.appendChild(m)}m.style.bottom=(ft.offsetHeight+8)+'px'}
+tryL(['CB-1.png?v=1','chart-logo.png?v=4','chart-logo.jpeg?v=4','chart-logo.jpg?v=4'],u=>{window.CLOGO=u;if(window.kdPaint&&document.getElementById('kd'))kdPaint()});
+window.KMAS='MN-1.mp4?v=1';
+const s=document.createElement('style');s.textContent=`#kdmas{position:absolute;right:12px;width:52px;height:52px;object-fit:cover;border-radius:12px;z-index:30;pointer-events:none}`;document.head.appendChild(s)})();
+function kdMas(){const kd=document.getElementById('kd');if(!kd||!window.KMAS)return;const ft=kd.querySelector('.kdft');if(!ft)return;let m=document.getElementById('kdmas');if(!m){m=document.createElement('video');m.id='kdmas';m.src=KMAS;m.muted=true;m.loop=true;m.autoplay=true;m.playsInline=true;m.setAttribute('playsinline','');m.onerror=()=>m.remove();kd.appendChild(m);const p=m.play();p&&p.catch(()=>{})}m.style.bottom=(ft.offsetHeight+8)+'px'}
 setInterval(()=>{if(document.getElementById('kd')&&!document.getElementById('kdmas'))kdMas()},700);
+
+(function(){const s=document.createElement('style');s.textContent='.kdaiv{width:28px;height:28px;object-fit:cover;border-radius:7px;display:block;pointer-events:none}';document.head.appendChild(s)})();
